@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looper Device Comparison · Tab A9+ Rig</title>
+<style>
+  :root{
+    --bg:#0e1220; --bg2:#151a2e; --card:#1a2038; --card2:#20274a;
+    --text:#e8ecf8; --muted:#9aa3c0; --line:#2b3357;
+    --blue:#4da3ff; --teal:#2dd4bf; --green:#34d399; --orange:#fb923c;
+    --pink:#f472b6; --purple:#a78bfa; --red:#f87171; --yellow:#fbbf24;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #233066 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, #1e3a4d 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; padding-bottom:4rem;
+  }
+  /* ---------- header ---------- */
+  header{
+    padding:3rem 1.5rem 2rem; text-align:center;
+    background:linear-gradient(135deg,#1b2557 0%, #123047 45%, #3b1a54 100%);
+    border-bottom:1px solid var(--line);
+  }
+  header h1{
+    font-size:clamp(1.6rem,4vw,2.6rem); font-weight:800; letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple),var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{color:var(--muted); max-width:820px; margin:.8rem auto 0; font-size:.98rem;}
+  .hero-badges{margin-top:1.1rem; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap;}
+  .hero-badges span{
+    font-size:.78rem; font-weight:700; padding:.28rem .7rem; border-radius:999px;
+    border:1px solid var(--line); background:#ffffff12;
+  }
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;
+    padding:.7rem 1rem; background:#0e1220ee; backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  }
+  nav a{
+    color:var(--muted); text-decoration:none; font-size:.83rem; font-weight:600;
+    padding:.35rem .8rem; border-radius:999px; border:1px solid transparent;
+  }
+  nav a:hover{color:var(--text); border-color:var(--line); background:#ffffff10;}
+  /* ---------- layout ---------- */
+  main{max-width:1180px; margin:0 auto; padding:0 1.2rem;}
+  section{padding-top:2.6rem;}
+  h2{
+    font-size:1.5rem; font-weight:800; margin-bottom:.4rem;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  h2 .dot{width:.8rem; height:.8rem; border-radius:50%; display:inline-block;}
+  .section-sub{color:var(--muted); margin-bottom:1.4rem; font-size:.95rem; max-width:900px;}
+  /* ---------- legend / chips ---------- */
+  .legend{display:flex; gap:.6rem; flex-wrap:wrap; margin:1rem 0 1.4rem;}
+  .legend span, .chip{
+    font-size:.8rem; padding:.3rem .75rem; border-radius:999px;
+    background:#ffffff0d; border:1px solid var(--line); color:var(--muted);
+  }
+  .chips{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem;}
+  .chip{cursor:pointer; color:var(--text); font-weight:600; user-select:none;}
+  .chip.active{background:linear-gradient(90deg,#2dd4bf33,#4da3ff33); border-color:var(--teal); color:var(--text);}
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card);}
+  table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:900px;}
+  thead th{
+    position:sticky; top:0; background:#1e2650; color:#cfe0ff; text-align:left;
+    padding:.65rem .8rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em;
+    border-bottom:2px solid var(--line); white-space:nowrap;
+  }
+  tbody td{padding:.6rem .8rem; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:nth-child(even){background:#ffffff05;}
+  tbody tr:hover{background:#ffffff10;}
+  .dev{font-weight:700; white-space:nowrap;}
+  .price{color:var(--yellow); font-weight:700; white-space:nowrap;}
+  .vid{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace; color:#ffd479; white-space:nowrap; font-size:.78rem;}
+  .tag{
+    display:inline-block; font-size:.72rem; font-weight:700; padding:.12rem .5rem;
+    border-radius:999px; margin:1px 2px 1px 0; white-space:nowrap;
+  }
+  /* ---------- cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.2rem;}
+  .card{
+    background:linear-gradient(180deg,var(--card) 0%, var(--bg2) 100%);
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 10px 30px #00000055;}
+  .card-head{padding:1rem 1.1rem .8rem; border-bottom:1px solid var(--line); background:#ffffff08;}
+  .card-head h3{font-size:1.12rem; font-weight:800; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;}
+  .card-head .swatch{width:.75rem; height:.75rem; border-radius:3px; display:inline-block; flex:none;}
+  .card-head .sub{color:var(--muted); font-size:.83rem; margin-top:.25rem;}
+  .card-img{width:100%; height:150px; object-fit:cover; display:block; border-bottom:1px solid var(--line);}
+  .card-body{padding:1rem 1.1rem; display:flex; flex-direction:column; gap:.9rem; flex:1;}
+  .spec-strip{display:flex; flex-wrap:wrap; gap:.35rem;}
+  .spec-strip .tag{background:#ffffff10; border:1px solid var(--line); color:#d6defa; font-weight:600;}
+  .block{background:#ffffff07; border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem;}
+  .block h4{font-size:.74rem; text-transform:uppercase; letter-spacing:.09em; color:#9fb2e8; margin-bottom:.4rem;}
+  .pros-cons{display:grid; grid-template-columns:1fr 1fr; gap:.6rem;}
+  ul.plain{list-style:none;}
+  ul.plain li{font-size:.84rem; padding-left:1.15rem; position:relative; margin:.22rem 0;}
+  ul.plain li::before{position:absolute; left:0; font-size:.8rem;}
+  ul.pros li::before{content:"✔"; color:var(--green);}
+  ul.cons li::before{content:"✘"; color:var(--red);}
+  .internals-code{
+    font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace; font-size:.76rem;
+    background:#0b0f1e; border:1px solid var(--line); border-radius:8px;
+    padding:.6rem .7rem; color:#9fe8d8; overflow-x:auto; white-space:pre;
+  }
+  .verdict{
+    margin-top:auto; border-radius:10px; padding:.6rem .8rem; font-size:.83rem; font-weight:600;
+    background:linear-gradient(90deg,#2dd4bf1c,#4da3ff1c); border:1px solid #2dd4bf44;
+  }
+  .android{font-size:.8rem; color:#b9f3e4;}
+  /* category accents */
+  .a-blue   {--acc:var(--blue);}   .a-teal  {--acc:var(--teal);}
+  .a-green  {--acc:var(--green);}  .a-orange{--acc:var(--orange);}
+  .a-yellow {--acc:var(--yellow);} .a-cyan  {--acc:#67e8f9;}
+  .p-pink   {--acc:var(--pink);}   .p-purple{--acc:var(--purple);}
+  .p-red    {--acc:var(--red);}    .p-indigo{--acc:#818cf8;}
+  .card .card-head{border-top:3px solid var(--acc);}
+  .card .block h4{color:color-mix(in srgb, var(--acc) 70%, #cdd6f4);}
+  /* scenario cards */
+  .scen{border-left:4px solid var(--acc); padding:.9rem 1rem; border-radius:0 12px 12px 0;
+        background:var(--card); border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .scen h3{font-size:1rem; margin-bottom:.3rem;}
+  .scen p{font-size:.86rem; color:var(--muted);}
+  .scen b{color:var(--text);}
+  .scen-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem;}
+  /* footer */
+  footer{margin-top:3.5rem; padding-top:1.4rem; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; text-align:center;}
+  footer a{color:var(--blue);}
+  .top-btn{
+    position:fixed; right:1.2rem; bottom:1.2rem; z-index:60; text-decoration:none;
+    background:linear-gradient(135deg,var(--teal),var(--blue)); color:#081018; font-weight:800;
+    padding:.55rem .9rem; border-radius:999px; font-size:.85rem; box-shadow:0 6px 18px #00000066;
+  }
+  @media (max-width:640px){ .pros-cons{grid-template-columns:1fr;} }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <h1>Looper Device Comparison</h1>
+  <p>Every external device evaluated for the <b>Samsung Galaxy Tab A9+</b> live-looping rig — internals, electronics,
+     pros &amp; cons, Android behavior, and design decisions in one colorful reference.
+     Companion to the per-device documentation in <code>audio-interfaces/</code> and <code>foot-controllers/</code>.</p>
+  <div class="hero-badges">
+    <span>🎛 11 audio interfaces</span>
+    <span>🦶 4 foot controllers</span>
+    <span>📅 Nov 2026</span>
+    <span>🎯 Reference rig: Zoom G3x + BT MIDI pedal</span>
+    <span>🖼 Device images = official product photos (illustrated fallbacks where unavailable)</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#matrix">At-a-glance</a>
+  <a href="#interfaces">Audio interfaces</a>
+  <a href="#controllers">Foot controllers</a>
+  <a href="#internals">Internals compared</a>
+  <a href="#processors">Processors</a>
+  <a href="#usb">USB details</a>
+  <a href="#scenarios">Which one for me</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ MATRIX -->
+<section id="matrix">
+  <h2><span class="dot" style="background:var(--blue)"></span>At-a-glance matrix</h2>
+  <p class="section-sub">All 15 devices in one table. Confidence marks: <b>✅</b> verified · <b>🔎</b> reported · <b>❓</b> inferred/unverified.</p>
+  <div class="legend">
+    <span>✅ Verified (specs / eXtream SD Android DB)</span>
+    <span>🔎 Reported (forums, repair channels)</span>
+    <span>❓ Inferred (unpublished — verify)</span>
+    <span>⚡ powered hub advised</span>
+    <span>📻 Bluetooth keeps tablet USB port free</span>
+  </div>
+  <div class="chips" id="filters">
+    <span class="chip active" data-f="all">All (15)</span>
+    <span class="chip" data-f="if">Audio interfaces (11)</span>
+    <span class="chip" data-f="fc">Foot controllers (4)</span>
+  </div>
+  <div class="table-wrap">
+    <table id="mainTable">
+      <thead>
+        <tr>
+          <th>Device</th><th>Type</th><th>Price</th><th>Connection</th>
+          <th>Audio specs</th><th>Latency killer</th><th>Power</th><th>Android</th><th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="if">
+          <td class="dev">Behringer Guitar Link UCG102</td>
+          <td><span class="tag" style="background:#4da3ff33">Guitar USB interface</span></td>
+          <td class="price">~$35</td><td>USB 1.1</td><td>16-bit / 48 kHz ✅</td>
+          <td>Always-on dry monitoring</td><td>Bus (low draw)</td>
+          <td>✅ in Android DB</td><td>Ultra-budget guitar looping</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Behringer UMC202HD</td>
+          <td><span class="tag" style="background:#4da3ff33">2×2 interface + MIDI</span></td>
+          <td class="price">~$60</td><td>USB 2.0</td><td>24-bit / 192 kHz ✅</td>
+          <td>Direct-monitor switch</td><td>Bus</td>
+          <td>✅ in Android DB</td><td>Best budget vocal+guitar</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">IK iRig UA</td>
+          <td><span class="tag" style="background:#2dd4bf33">Guitar interface + DSP</span></td>
+          <td class="price">~$99</td><td>USB (captive micro-B)</td><td>USB audio class ✅</td>
+          <td>⚡ DSP inside the dongle</td><td>Bus</td>
+          <td>✅ (recent devices)</td><td>Latency-immune guitar tone</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">IK iRig Stream</td>
+          <td><span class="tag" style="background:#2dd4bf33">Line/mic interface</span></td>
+          <td class="price">~$100</td><td>USB-C (check rev)</td><td>24-bit ❓</td>
+          <td>Hardware loopback</td><td>Bus</td>
+          <td>🔎 class-compliant</td><td>Keys / mixer / playback capture</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Zoom G3x / G3Xn</td>
+          <td><span class="tag" style="background:#34d39933">Multi-FX + interface</span></td>
+          <td class="price">~$200</td><td>USB audio ✅</td><td>44.1 kHz family ❓</td>
+          <td>⚡ DSP in pedal — tablet records tone</td><td>PSU / 4×AA</td>
+          <td>✅ in Android DB</td><td><b>Clean live rig front-end</b></td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Zoom G5 / G5n</td>
+          <td><span class="tag" style="background:#34d39933">Multi-FX + interface</span></td>
+          <td class="price">~$200–300</td><td>USB audio ✅</td><td>44.1 k ❓ (HiRes fw-dep)</td>
+          <td>⚡ DSP in pedal</td><td>PSU (self-powered)</td>
+          <td>✅ in Android DB</td><td>More stomp switches / deeper FX</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Boss GT-1</td>
+          <td><span class="tag" style="background:#fb923c33">Multi-FX + interface</span></td>
+          <td class="price">~$220</td><td>Composite USB: audio+MIDI ✅</td><td>44.1 kHz ✅</td>
+          <td>⚡ DSP in pedal</td><td>4×AA / PSA PSU</td>
+          <td>✅ — must disable USB MIDI</td><td>Boss-tone users</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Focusrite Scarlett Solo 3g</td>
+          <td><span class="tag" style="background:#fbbf2433">2-in interface</span></td>
+          <td class="price">~$120</td><td>USB 2.0 ✅</td><td>24-bit / 192 kHz ✅</td>
+          <td>Direct-monitor switch</td><td>Bus ~500 mA ⚡</td>
+          <td>✅ needs powered hub</td><td>Quality mic pre on tablet</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Yamaha AG06 / MK2</td>
+          <td><span class="tag" style="background:#67e8f933">Mixer + interface</span></td>
+          <td class="price">~$180</td><td>USB 2.0 ✅</td><td>24-bit / 192 kHz ✅</td>
+          <td>Hardware loopback + DSP</td><td>Bus / power bank</td>
+          <td>✅ in Android DB</td><td>Vocal rig with real mixing</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Steinberg UR12</td>
+          <td><span class="tag" style="background:#67e8f933">2-in interface</span></td>
+          <td class="price">~$120</td><td>USB class ✅</td><td>24-bit / 192 kHz ✅</td>
+          <td>None — RCA out only</td><td>Bus (low draw)</td>
+          <td>✅ in Android DB</td><td>Mic+guitar in, external monitoring</td>
+        </tr>
+        <tr data-cat="if">
+          <td class="dev">Shure MVi</td>
+          <td><span class="tag" style="background:#67e8f933">Mic interface + DSP</span></td>
+          <td class="price">~$170</td><td>USB audio ✅ (Lightning captive 🔎)</td><td>24-bit / 48 kHz ✅</td>
+          <td>⚡ On-device EQ/comp/limiter</td><td>Bus</td>
+          <td>✅ class-compliant</td><td>Polished vocal looping</td>
+        </tr>
+        <tr data-cat="fc">
+          <td class="dev">Hotone Ampero Control</td>
+          <td><span class="tag" style="background:#f472b633">4-switch MIDI controller</span></td>
+          <td class="price">~$69</td><td>BT 📻 + USB + 5-pin DIN ✅</td><td>—</td>
+          <td>16 msgs/switch, 100 banks ✅</td><td>9–18 V or USB, 100 mA</td>
+          <td>✅ BLE MIDI</td><td>Wireless looper control, cheap</td>
+        </tr>
+        <tr data-cat="fc">
+          <td class="dev">Boss FS-1-WL</td>
+          <td><span class="tag" style="background:#f472b633">3-switch wireless controller</span></td>
+          <td class="price">~$100</td><td>Dual BT 📻 + USB MIDI + TRS MIDI ✅</td><td>—</td>
+          <td><b>HID mode</b> = controls non-MIDI apps ✅</td><td>2×AAA ~14 h / PSA</td>
+          <td>✅ BLE MIDI + HID keyboard</td><td>Max app compatibility</td>
+        </tr>
+        <tr data-cat="fc">
+          <td class="dev">MeloAudio MIDI Commander</td>
+          <td><span class="tag" style="background:#a78bf633">2-switch + 2-exp USB controller</span></td>
+          <td class="price">~$70</td><td>USB only ✅</td><td>—</td>
+          <td>2 expression inputs</td><td>USB bus</td>
+          <td>✅ USB MIDI</td><td>Tinkerers (STM32, open fw)</td>
+        </tr>
+        <tr data-cat="fc">
+          <td class="dev">Morningstar MC6 MKII</td>
+          <td><span class="tag" style="background:#a78bf633">6–8 switch premium controller</span></td>
+          <td class="price">~$250 (MC8 ~$350)</td><td>USB host+device, DIN, BT-dongle 📻 ✅</td><td>—</td>
+          <td>USB host aggregates gear ✅</td><td>USB / PSU</td>
+          <td>✅ OTG or BT dongle</td><td>Full performance control surface</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ INTERFACES -->
+<section id="interfaces">
+  <h2><span class="dot" style="background:var(--teal)"></span>Audio interfaces — detail cards</h2>
+  <p class="section-sub">Key pattern to notice: the devices marked <b>⚡</b> move the real-time guitar processing into
+     hardware, so the tablet never sits in your live signal path — the single most effective answer to Android audio latency.</p>
+  <div class="grid">
+
+    <div class="card a-blue">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Behringer Guitar Link UCG102</h3>
+        <div class="sub">USB 1.1 guitar interface · ~$35 · the budget benchmark</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-behringer-guitar-link-ucg102.jpg" alt="Stylized illustration: compact silver USB guitar interface"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">16-bit/48 kHz</span><span class="tag">1× Hi-Z in</span>
+          <span class="tag">RCA + phones out</span><span class="tag">Bus-powered</span><span class="tag">Android ✅</span>
+        <span class="tag">USB 1.1 FS · UAC 1.0</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: single-chip codec ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">1/4" Hi-Z in → FET buffer → gain pot → USB codec ADC
+USB codec DAC → RCA out / headphone amp
+        └─ dry guitar always monitored = zero latency</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:.4rem">Single-chip design ❓ (C-Media CM10x-class codec). One chip, one board, nothing else.</p>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Cheapest proven Android path</li><li>Always-on dry monitoring</li><li>Very low bus-power draw</li><li>Class-compliant — AAudio sees it natively</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Captive USB cable = classic failure point 🔎</li><li>16-bit/48 kHz ceiling</li><li>No mic / phantom</li><li>Hiss with high-gain sims; RCA ground hum 🔎</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Design decision worth stealing: monitoring never touches the host — the "Guitar Link" concept.</div>
+      </div>
+    </div>
+
+    <div class="card a-teal">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Behringer U-Phoria UMC202HD</h3>
+        <div class="sub">2×2 · 24-bit/192 kHz · MIDAS preamps · ~$60</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-behringer-umc202hd.jpg" alt="Stylized illustration: two-channel desktop audio interface"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">2× combo XLR/TRS</span><span class="tag">+48 V phantom</span>
+          <span class="tag">Direct-monitor switch</span><span class="tag">MIDI DIN I/O</span><span class="tag">Android ✅</span>
+        <span class="tag">USB 2.0 HS · UAC 2.0 · composite ⚠️</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: HS controller + codec ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">combo in → MIDAS preamp (op-amp stack + discrete FE 🔎)
+        → stereo codec ❓ → USB 2.0 (composite: audio + MIDI)
+direct-monitor switch → analog input mix → out/phones</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Real mic preamps at budget price</li><li>Hardware direct monitoring — looper-critical</li><li>Free MIDI DIN interface</li><li>No-driver design</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Composite USB can confuse Android apps</li><li>Phantom raises noise floor 🔎</li><li>Runs warm 🔎</li><li>Sometimes wants a powered hub</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Best value if you need vocals + guitar. "MIDAS" is in-house branding — Music Tribe owns Midas ✅.</div>
+      </div>
+    </div>
+
+    <div class="card a-green">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>IK iRig UA</h3>
+        <div class="sub">Android-specific guitar interface with on-dongle DSP · ~$99</div>
+      </div>
+      
+      <img class="card-img" src="images/irig-ua.svg" alt="Stylized illustration: guitar interface dongle with on-board DSP"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">⚡ DSP in dongle</span><span class="tag">1× Hi-Z in</span><span class="tag">Phones out</span>
+          <span class="tag">Captive micro-USB</span><span class="tag">Android ✅ (recent)</span>
+        <span class="tag">USB FS · UAC · captive micro-B</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: DSP SoC (AmpliTube UA) ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">1/4" in → Hi-Z buffer → DSP (AmpliTube UA amp/FX)
+        → DAC → phones out  ← latency-free monitoring
+        └→ USB audio → tablet records processed tone</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Real-time path entirely off Android</li><li>Built for Android from day one</li><li>Generic USB passthrough keeps it useful</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>DSP only inside IK's app</li><li>Adapter chain needed on USB-C tablets</li><li>As a plain interface it's ordinary</li><li>Cable fragility</li>
+          </ul></div>
+        </div>
+        <div class="verdict">The cleanest example of "design around Android's weakness": IK judged Android latency unfixable by apps — so they moved the amp sim to hardware.</div>
+      </div>
+    </div>
+
+    <div class="card a-cyan">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>IK iRig Stream</h3>
+        <div class="sub">Compact stereo line/mic interface with loopback · ~$100</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-ik-irig-stream.jpg" alt="Stylized illustration: compact stereo interface"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">3.5 mm in + range switch</span><span class="tag">Hardware loopback</span>
+          <span class="tag">USB-C (check rev)</span><span class="tag">No phantom</span>
+        <span class="tag">USB-C · UAC · HW loopback</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: stereo codec ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">3.5mm in → range switch → stereo ADC → USB
+host playback → loopback mixer (hardware summing)
+loopback mixer → DAC → phones</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Loopback mixing in hardware</li><li>Tiny, bus-powered</li><li>Good for keys/mixer/playback capture</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Revision confusion (Solo/Pro/standard) 🔎</li><li>No phantom power</li><li>Weak phones output 🔎</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Signature decision: stream mixing lives in the device, keeping host apps simple. Beware self-feeding loop when loopback + looper playback combine.</div>
+      </div>
+    </div>
+
+    <div class="card a-orange">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Zoom G3x / G3Xn ⭐</h3>
+        <div class="sub">Multi-FX with expression pedal doubling as USB interface · ~$200</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-zoom-g3x.jpg" alt="Stylized illustration: multi-effects pedal with touchscreen"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">⚡ DSP in pedal</span><span class="tag">3 footswitches</span>
+          <span class="tag">Touchscreen</span><span class="tag">Expression pedal</span><span class="tag">Android ✅</span>
+        <span class="tag">USB 2.0 · self-powered ✅</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: Zoom DSP ASIC 🔎</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">1/4" in → Zoom ADC → DSP patch chain → Zoom DAC → L/R out
+                                   │                └→ headphone amp
+                                   └→ USB stream → tablet looper</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:.4rem">Zoom in-house DSP 🔎; sealed tact switches = the known wear item 🔎.</p>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>You hear finished tone with zero tablet latency</li><li>One box = FX + interface + stomp control</li><li>Own PSU → off tablet power budget</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Footswitch wear with age 🔎</li><li>Fixed 44.1 kHz USB family ❓</li><li>Touchscreen aging</li>
+          </ul></div>
+        </div>
+        <div class="verdict">⭐ Recommended front-end: the pedal processes, the tablet records. Android latency stops mattering.</div>
+      </div>
+    </div>
+
+    <div class="card a-orange">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Zoom G5 / G5n</h3>
+        <div class="sub">Larger sibling — more switches, deeper FX · ~$200–300</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-zoom-g5n.jpg" alt="Stylized illustration: large multi-effects floor unit (AI render)"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">⚡ DSP in pedal</span><span class="tag">More stomp switches</span>
+          <span class="tag">Self-powered (own PSU)</span><span class="tag">Android ✅</span>
+        <span class="tag">USB 2.0 · self-powered ✅</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: Zoom DSP (larger) ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">same topology as G3x: DSP patch engine + USB streaming overlay
+G5n expands DSP footprint, effect count, routing ❓ HiRes fw-dependent</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Dedicated feet for REC/STOP/UNDO on the pedal itself</li><li>Its PSU keeps the tablet port for data</li><li>Deeper effect library</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Heavier, costlier</li><li>USB HiRes mode firmware-dependent ❓</li><li>Same switch/screen wear items 🔎</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Pick over G3x when you want more pedal-native loop control without any external MIDI controller.</div>
+      </div>
+    </div>
+
+    <div class="card a-yellow">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Boss GT-1</h3>
+        <div class="sub">Compact Boss multi-FX + interface · ~$220 · one documented Android quirk</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-boss-gt-1.jpg" alt="Stylized illustration: slim multi-effects pedal"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">⚡ DSP in pedal</span><span class="tag">Composite USB: audio+MIDI ✅</span>
+          <span class="tag">44.1 kHz ✅</span><span class="tag">2 switches + exp</span>
+        <span class="tag">USB 2.0 · composite A+MIDI ⚠️</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: Boss custom DSP 🔎</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">Boss DSP patch engine → USB:
+  ├ audio streaming interface   ← apps should claim THIS only
+  └ MIDI interface (editor)     ← source of Android trouble ✅</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Real-time path off the tablet</li><li>Works on Android (documented)</li><li>Battery or PSA PSU</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Composite USB: apps must disable/ignore its USB MIDI ✅</li><li>Menu diving on small LCD</li><li>Expression pedal drift 🔎</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Lesson for our own app: enumerate USB interfaces, claim only the audio one, make MIDI support opt-in — exactly what Audio Evolution had to do.</div>
+      </div>
+    </div>
+
+    <div class="card a-blue">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Focusrite Scarlett Solo (3rd gen)</h3>
+        <div class="sub">Quality mic/instrument interface · ~$120 · wants a powered hub ⚡</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-focusrite-scarlett-solo.jpg" alt="Stylized illustration: red-and-silver audio interface"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">Air-mode preamp</span><span class="tag">24-bit/192 kHz</span>
+          <span class="tag">Direct-monitor switch</span><span class="tag">~500 mA ⚡</span><span class="tag">Android ✅ +hub</span>
+        <span class="tag">USB 2.0 HS · UAC 2.0 · ~500mA ⚡</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: audio ctrl + codec ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">XLR → mic pre (+48V, Air analog voicing) ─┐
+1/4" → instrument stage ──────────────────┴→ stereo ADC ❓ → USB
+direct-monitor switch → analog mix → out/phones</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Best-in-class preamps at this price</li><li>Class-compliant (iOS/Android/Linux)</li><li>Repairable: single board, standard parts 🔎</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Power-hungry → powered hub on tablets ✅</li><li>Random dropout reports 🔎</li><li>Early fw noise ❓ (update first)</li>
+          </ul></div>
+        </div>
+        <div class="verdict">The power budget tradeoff is the story: preamp quality won, bus-power frugality lost — hence the hub.</div>
+      </div>
+    </div>
+
+    <div class="card a-cyan">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Yamaha AG06 / AG06MK2</h3>
+        <div class="sub">Mixer + interface hybrid with loopback · ~$180</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-yamaha-ag06.jpg" alt="Stylized illustration: desktop mixer with faders"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">2× D-PRE-class preamps</span><span class="tag">+48 V, HPF</span>
+          <span class="tag">Hardware loopback</span><span class="tag">Onboard DSP</span><span class="tag">Power-bank capable</span>
+        <span class="tag">USB 2.0 HS · UAC 2.0 · 24/192</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: Yamaha DSP block ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">mic/line channels → preamps → DSP (comp/EQ/reverb) → ADC → USB
+USB return ↔ loopback switch (hardware summing into send/monitor)</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Real gain staging in analog hardware</li><li>Loopback without app support</li><li>Gig on a power bank</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Gen-1 USB solder-joint failures 🔎</li><li>Pot crackle with age 🔎</li><li>Loopback can self-feed a looper</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Mixer-first philosophy: the analog front end handles what live rigs actually need. Standard repair = resolder USB socket.</div>
+      </div>
+    </div>
+
+    <div class="card a-cyan">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Steinberg UR12</h3>
+        <div class="sub">D-PRE Class-A preamp · ~$120 · deliberately stripped</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-steinberg-ur12.jpg" alt="Stylized illustration: compact two-input interface"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">Mic combo + Hi-Z in</span><span class="tag">RCA out only</span>
+          <span class="tag">No headphone jack ✅</span><span class="tag">No MIDI</span><span class="tag">Low bus draw</span>
+        <span class="tag">USB 2.0 · audio-only endpoints</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: D-PRE Class-A + codec ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">XLR combo → D-PRE discrete Class-A pre ✅ ─┐
+1/4" Hi-Z ─────────────────────────────────┴→ stereo ADC → USB
+USB → DAC → RCA line out (that's all!)</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Two good preamps (mic + guitar at once)</li><li>Light on tablet power</li><li>Class-compliant, Android ✅</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>No headphone output — monitoring must live elsewhere ✅</li><li>No direct-monitor mix ❓</li><li>RCA-only outputs</li>
+          </ul></div>
+        </div>
+        <div class="verdict">A UR22 with the two things cut that Android looping actually needs (phones out, direct mix) — questionable cut for this rig.</div>
+      </div>
+    </div>
+
+    <div class="card a-teal">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Shure MVi</h3>
+        <div class="sub">Mic interface with on-device DSP that persists standalone · ~$170</div>
+      </div>
+      
+      <img class="card-img" src="images/shure-mvi.svg" alt="Stylized illustration: flat mic interface with touch panel"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">⚡ Hardware EQ/comp/limiter</span><span class="tag">XLR + phantom + Hi-Z</span>
+          <span class="tag">Touch panel</span><span class="tag">Lightning captive 🔎</span>
+        <span class="tag">USB FS · UAC · Lightning/USB</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: Shure HW DSP + flash ✅</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">combo in → preamp → ADC → hardware DSP → USB → looper
+                    └→ DAC → phones (monitors processed sound)
+MOTIV app = config only; settings persist in device flash ✅</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Vocal polish survives app crashes/platform quirks</li><li>Phantom + instrument in one</li><li>Fewer mechanical parts (touch panel)</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Weak phones output 🔎</li><li>Coarse gain steps</li><li>Lightning cable strain 🔎</li><li>MOTIV Android support ❓</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Same "DSP in hardware" philosophy as iRig UA and Zoom — executed for voice. Configure once, treat it as a standalone front end.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ CONTROLLERS -->
+<section id="controllers">
+  <h2><span class="dot" style="background:var(--pink)"></span>Foot controllers — detail cards</h2>
+  <p class="section-sub">On a one-port tablet, Bluetooth controllers win by keeping USB-C free for the audio interface.
+     USB-only controllers need a powered hub. ✅ specs verified from official product pages.</p>
+  <div class="grid">
+
+    <div class="card p-pink">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Hotone Ampero Control</h3>
+        <div class="sub">4-switch BT + USB + DIN MIDI · ~$69 · recommended wireless pick</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-hotone-ampero-control.jpg" alt="Stylized illustration: four-switch MIDI foot controller (AI-styled)"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">📻 Bluetooth MIDI</span><span class="tag">16 msgs/switch ✅</span>
+          <span class="tag">100 banks ✅</span><span class="tag">2× CTRL/EXP TRS ✅</span>
+          <span class="tag">9–18 V or USB, 100 mA ✅</span><span class="tag">BT range ≤5 m ✅</span>
+        <span class="tag">USB FS · MIDI class · 100mA</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: MCU ❓ + BT LE</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">footswitch press → message engine (bank/action table)
+        → BT LE MIDI → tablet looper
+        → USB MIDI / 5-pin MIDI OUT-THRU (parallel)
+TRS jacks → same engine (CC or extra switches)</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>BT keeps the tablet port free</li><li>Config stored on-device — standalone at gigs ✅</li><li>MIDI OUT doubles as THRU ✅</li><li>Pedalboard-PSU friendly</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>BT-received MIDI is NOT thru'd to DIN ✅</li><li>One BT client at a time ✅</li><li>Short BT range (≤5 m) ✅</li><li>Editing app-bound (3-digit LED only) ✅</li>
+          </ul></div>
+        </div>
+        <div class="verdict">Best fit for this rig: cheap, wireless, programmable. Pair once, map in Loopify or our app.</div>
+      </div>
+    </div>
+
+    <div class="card p-purple">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Boss FS-1-WL</h3>
+        <div class="sub">3-switch wireless · dual BT channels · MIDI + HID modes · ~$100</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-boss-fs-1-wl.jpg" alt="Stylized illustration: three-switch wireless foot controller"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">📻 2 BT channels ✅</span><span class="tag">HID keyboard mode ✅</span>
+          <span class="tag">TRS MIDI out ✅</span><span class="tag">USB MIDI (no HID over USB) ✅</span>
+          <span class="tag">2×AAA · 14 h @65 mA ✅</span><span class="tag">2 FS + 1 EXP jacks ✅</span>
+        <span class="tag">USB-B · MIDI only (no HID) ✅</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: MCU + dual BT ✅</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">switch/EXP → scan engine → rear mode switch
+        ├ MIDI mode → PC/CC → BT LE / USB MIDI / TRS MIDI
+        └ HID mode  → keyboard reports → BT (3 onboard setups)
+INSTRUMENT + Smartphone/PC BT channels run independently ✅</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>HID mode controls apps with zero MIDI code ✅</li><li>Dual BT: Boss gear + tablet simultaneously</li><li>Quiet switches, expansion jacks</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>HID not available over USB ✅</li><li>BLE MIDI needs app support</li><li>AAA logistics (~14 h)</li><li>Two BT channels can confuse pairing</li>
+          </ul></div>
+        </div>
+        <div class="verdict">The most integration-friendly: if an app lacks MIDI, flip to HID and it's a keyboard. BLE latency ~10–20 ms — fine for loop control.</div>
+      </div>
+    </div>
+
+    <div class="card p-red">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>MeloAudio MIDI Commander</h3>
+        <div class="sub">2 switches + 2 expression inputs · STM32 · ~$70 · vendor support ended 🔎</div>
+      </div>
+      
+      <img class="card-img" src="images/midi-commander.svg" alt="Stylized illustration: two-switch MIDI controller with expression inputs"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">USB MIDI only</span><span class="tag">2× expression jacks</span>
+          <span class="tag">STM32 (DFU/DfuSe) ✅</span><span class="tag">Community firmware ✅</span>
+        <span class="tag">USB 1.1 FS · MIDI · bus-powered</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: STM32 ✅ · DFU</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">switch / expression ADC → STM32 scan engine → USB MIDI → tablet
+DFU bootloader (ST DfuSe STSW-STM32080) → firmware update path
+        └ community fw: github.com/harvie256/midi-commander-custom ✅</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>2 expression inputs — unique at this price</li><li>STM32 + DFU = genuinely hackable ✅</li><li>Cheap</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Vendor abandoned it — firmware files vanish 🔎</li><li>Early batches lack DFU mode 🔎</li><li>USB-only → competes for the tablet port</li><li>Plastic build 🔎</li>
+          </ul></div>
+        </div>
+        <div class="verdict">For tinkerers only: buying it means committing to the community ecosystem. STM32 + DFU was the accidental gift that keeps it alive.</div>
+      </div>
+    </div>
+
+    <div class="card p-indigo">
+      <div class="card-head">
+        <h3><span class="swatch" style="background:var(--acc)"></span>Morningstar MC6 MKII (MC8 / MC6 Pro)</h3>
+        <div class="sub">6–8 switch premium controller with USB host mode · ~$250+</div>
+      </div>
+      
+      <img class="card-img" src="images/photo-morningstar-mc6-mkii.jpg" alt="Stylized illustration: six-switch MIDI controller with OLED (AI render)"><div class="card-body">
+        <div class="spec-strip">
+          <span class="tag">USB host + device ✅</span><span class="tag">BT via dongle 📻 ✅</span>
+          <span class="tag">5-pin DIN I/O</span><span class="tag">2× expression ✅</span>
+          <span class="tag">Active firmware dev ✅</span>
+        <span class="tag">USB 2.0 · device + HOST ✅</span><span class="tag" style="border-color:#4da3ff55;color:#bcd4ff">Si: MCU w/ USB host ❓</span></div>
+        <div class="block"><h4>Internals</h4>
+          <div class="internals-code">switch/EXP → page/bank message engine
+        ├ USB device mode → tablet (OTG)
+        ├ USB host mode   → other MIDI gear / BT dongle ✅
+        └ 5-pin DIN I/O
+editor (web/desktop) → banks stored onboard</div>
+        </div>
+        <div class="pros-cons">
+          <div class="block"><h4>Pros</h4><ul class="plain pros">
+            <li>Deepest control surface: pages, banks, stacked messages</li><li>USB host aggregates your existing MIDI gear ✅</li><li>Excellent docs &amp; support ✅</li>
+          </ul></div>
+          <div class="block"><h4>Cons</h4><ul class="plain cons">
+            <li>Price</li><li>BT is dongle-based, not native ✅</li><li>Firmware regressions happen (v3.12 clock bug ✅)</li><li>Steep learning curve</li>
+          </ul></div>
+        </div>
+        <div class="verdict">The "control everything" tier. Pin known-good firmware for gigs; read release notes before updating.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ INTERNALS -->
+<section id="internals">
+  <h2><span class="dot" style="background:var(--purple)"></span>Internals compared</h2>
+  <p class="section-sub">Where does the real-time signal processing live? What silicon is inside? How is monitoring achieved?
+     This is the engineering-level view — the columns that actually determine looper performance.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Device</th><th>⚡ DSP / real-time path</th><th>Front-end / preamp</th><th>USB silicon</th><th>Monitoring approach</th><th>Composite USB?</th><th>Repairability</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dev">UCG102</td><td>None — dry signal only</td><td>FET Hi-Z buffer ❓</td><td>Single-chip codec, C-Media class ❓</td><td>Always-on analog dry ✅ pattern</td><td>No</td><td>Medium — cable splice, pot swap</td></tr>
+        <tr><td class="dev">UMC202HD</td><td>None</td><td>MIDAS op-amp stack + discrete 🔎</td><td>Stereo codec ❓ + MIDI streaming</td><td>Direct-monitor switch ✅</td><td><b>Yes — audio+MIDI</b></td><td>Good — schematics obtainable 🔎</td></tr>
+        <tr><td class="dev">iRig UA</td><td><b>On-dongle DSP</b> (AmpliTube UA)</td><td>Hi-Z buffer ❓</td><td>DSP SoC ❓ + USB audio</td><td>Processed, latency-free</td><td>No</td><td>Low — captive cable</td></tr>
+        <tr><td class="dev">iRig Stream</td><td>Loopback mixer only</td><td>Analog range switch</td><td>Stereo codec ❓</td><td>Phones out w/ loopback</td><td>No</td><td>Low</td></tr>
+        <tr><td class="dev">Zoom G3x</td><td><b>In-pedal DSP</b> patch chain 🔎</td><td>Instrument stage</td><td>Zoom in-house DSP+codec 🔎</td><td>Pedal headphone out</td><td>No</td><td>Medium — tact switches/pots 🔎</td></tr>
+        <tr><td class="dev">Zoom G5</td><td><b>In-pedal DSP</b>, expanded ❓</td><td>Instrument stage</td><td>Zoom in-house 🔎</td><td>Pedal headphone out</td><td>No</td><td>Medium 🔎</td></tr>
+        <tr><td class="dev">Boss GT-1</td><td><b>In-pedal DSP</b></td><td>Instrument stage</td><td>Composite USB controller 🔎</td><td>Pedal headphone out</td><td><b>Yes — audio+MIDI ✅</b></td><td>Medium — Boss service net</td></tr>
+        <tr><td class="dev">Scarlett Solo</td><td>None</td><td>Discrete pre + Air voicing ❓</td><td>Stereo codec ❓</td><td>Direct-monitor switch ✅</td><td>No</td><td>Good — teardowns available 🔎</td></tr>
+        <tr><td class="dev">AG06</td><td>Channel DSP pre-ADC</td><td>2× D-PRE-class ❓</td><td>Codec + USB controller ❓</td><td>Analog mixer monitoring</td><td>No</td><td>Good — resolder USB 🔎</td></tr>
+        <tr><td class="dev">UR12</td><td>None</td><td>D-PRE discrete Class-A ✅ branding</td><td>Stereo codec ❓</td><td><b>None — RCA only ✅</b></td><td>No</td><td>Good</td></tr>
+        <tr><td class="dev">MVi</td><td><b>Hardware EQ/comp/limiter</b> ✅</td><td>Combo pre + phantom</td><td>Shure DSP+codec ❓</td><td>Processed phones out</td><td>No</td><td>Low — captive Lightning 🔎</td></tr>
+        <tr><td class="dev">Ampero Control</td><td>— (MIDI device)</td><td>—</td><td>MCU ❓ + BT module</td><td>—</td><td>—</td><td>Standard pedal repairs</td></tr>
+        <tr><td class="dev">FS-1-WL</td><td>— (MIDI/HID device)</td><td>—</td><td>MCU + dual BT ✅ behavior</td><td>—</td><td>— (USB MIDI only)</td><td>Standard Boss build</td></tr>
+        <tr><td class="dev">MIDI Commander</td><td>— (MIDI device)</td><td>—</td><td><b>STM32 ✅</b> + ADC exp inputs</td><td>—</td><td>—</td><td>High — open firmware, standard parts</td></tr>
+        <tr><td class="dev">MC6 MKII</td><td>— (MIDI device)</td><td>—</td><td>MCU w/ USB host ❓</td><td>—</td><td>—</td><td>Good, metal chassis, vendor support ✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:1.4rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+    <div class="block" style="border-left:4px solid var(--green)">
+      <h4>⚡ Pattern 1 — DSP off the tablet</h4>
+      <p style="font-size:.85rem; color:var(--muted)">iRig UA, Zoom G3x/G5, GT-1, MVi (and AG06 partially) all execute the
+      real-time chain in hardware and stream the result over USB. For an Android looper this is the decisive architecture:
+      monitoring latency never touches Android, and the tablet only records.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--yellow)">
+      <h4>🔌 Pattern 2 — direct monitoring switch</h4>
+      <p style="font-size:.85rem; color:var(--muted)">UCG102 (always-on), UMC202HD and Scarlett Solo (switched) mix input to
+      output in analog. Same goal as Pattern 1 for plain interfaces: your live sound never waits for the host.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--red)">
+      <h4>⚠️ Pattern 3 — composite USB quirks</h4>
+      <p style="font-size:.85rem; color:var(--muted)">UMC202HD and GT-1 expose audio+MIDI in one USB device and need apps
+      to claim only the audio interface. Design rule for our looper app: enumerate interfaces, claim audio only, MIDI opt-in.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--pink)">
+      <h4>📻 Pattern 4 — BT MIDI keeps the port</h4>
+      <p style="font-size:.85rem; color:var(--muted)">Ampero Control and FS-1-WL connect over Bluetooth LE, leaving the
+      single USB-C port to audio. USB-only controllers (MIDI Commander, MC6 via OTG) require a powered hub to coexist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROCESSORS -->
+<section id="processors">
+  <h2><span class="dot" style="background:var(--yellow)"></span>Electronics — processors &amp; silicon</h2>
+  <p class="section-sub">What's actually computing inside each box: main processor/DSP, conversion hardware, front end, and how
+     firmware is (or isn't) updatable. Manufacturers rarely publish part numbers — everything unpublished is marked ❓
+     (inferred from teardowns, community measurements, and firmware update mechanisms) — verify on hardware.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Device</th><th>Main processor / DSP</th><th>Conversion (ADC/DAC)</th><th>Analog front end</th><th>Firmware &amp; updatability</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dev">UCG102</td>
+          <td><b>Single-chip USB audio codec</b>, fixed-function — no MCU needed ❓ (C-Media CM10x-class family, typical at this price)</td>
+          <td>ADC/DAC integrated in the codec chip ❓</td>
+          <td>Discrete FET Hi-Z buffer ❓</td>
+          <td>None — fixed function ✅ (nothing to update, nothing to break)</td></tr>
+        <tr><td class="dev">UMC202HD</td>
+          <td>USB 2.0 high-speed audio controller ❓ + audio path glue</td>
+          <td>High-res stereo codec ❓ (community measurements show respectable converter performance 🔎)</td>
+          <td>MIDAS-branded op-amp stack + discrete front end 🔎 (diyAudio teardown measurements)</td>
+          <td>Windows updater available from Behringer 🔎 — not required for class-compliant use</td></tr>
+        <tr><td class="dev">iRig UA</td>
+          <td><b>Dedicated DSP SoC executing the AmpliTube UA amp/FX chain</b> ❓ (the product's defining silicon)</td>
+          <td>Codec integrated in the DSP path ❓</td>
+          <td>Hi-Z instrument buffer ❓</td>
+          <td>Via IK tooling ❓ — the DSP chain itself is only programmable inside IK's app</td></tr>
+        <tr><td class="dev">iRig Stream</td>
+          <td>Stereo codec + simple loopback mixing logic ❓ (no DSP chain)</td>
+          <td>Stereo ADC/DAC ❓</td>
+          <td>Analog input range switch (mic/line/instrument) ✅</td>
+          <td>❓</td></tr>
+        <tr><td class="dev">Zoom G3x</td>
+          <td><b>Zoom proprietary DSP ASIC</b> running patch chains 🔎 + separate UI MCU ❓</td>
+          <td>Zoom-branded "AD/DA" converters 🔎 (parts unpublished)</td>
+          <td>Instrument input stage</td>
+          <td>Official user firmware updater ✅ — active update history</td></tr>
+        <tr><td class="dev">Zoom G5 / G5n</td>
+          <td>Zoom DSP, larger footprint &amp; effect count ❓</td>
+          <td>Same converter family 🔎</td>
+          <td>Same class of instrument stage</td>
+          <td>Official updater ✅ — USB HiRes behavior varies by firmware ❓</td></tr>
+        <tr><td class="dev">Boss GT-1</td>
+          <td><b>Boss/Roland custom DSP engine</b> 🔎</td>
+          <td>Boss-branded conversion 🔎</td>
+          <td>Instrument input stage</td>
+          <td>Official system updates via boss.info ✅</td></tr>
+        <tr><td class="dev">Scarlett Solo 3g</td>
+          <td>Generic USB 2.0 audio controller ❓ + headphone amp ❓</td>
+          <td>Stereo codec ❓ (parts unpublished)</td>
+          <td>Discrete mic pre + <b>Air analog voicing circuit</b> ❓ + instrument stage</td>
+          <td>Firmware updates via Focusrite Control on PC/Mac ✅ (early-gen noise fixes ❓)</td></tr>
+        <tr><td class="dev">Yamaha AG06</td>
+          <td>Yamaha DSP block (comp/EQ/reverb) applied pre-USB ❓</td>
+          <td>Stereo codec ❓ (24-bit/192 kHz rated ✅)</td>
+          <td>D-PRE-class discrete preamps ❓ (branding ✅)</td>
+          <td>Yamaha updater on MK2 ❓</td></tr>
+        <tr><td class="dev">Steinberg UR12</td>
+          <td>Minimal — codec-centric design ❓</td>
+          <td>Stereo codec ❓ (24-bit/192 kHz rated ✅)</td>
+          <td><b>D-PRE discrete Class-A preamp</b> ✅ branding (Yamaha design)</td>
+          <td>Essentially none needed — minimal firmware</td></tr>
+        <tr><td class="dev">Shure MVi</td>
+          <td><b>Shure hardware DSP: 5-band EQ + compressor + limiter + HPF</b>, parameters stored in device flash ✅ behavior (parts ❓)</td>
+          <td>Integrated codec ❓ (24-bit/48 kHz family ✅)</td>
+          <td>Combo pre (+48 V, Hi-Z) + capacitive touch panel ✅</td>
+          <td>Configured via MOTIV app ✅ — DSP runs standalone after setup</td></tr>
+        <tr><td class="dev">Ampero Control</td>
+          <td>MCU message engine (Cortex-M class ❓ — parts unpublished)</td>
+          <td>— (no audio path)</td>
+          <td>2× TRS jack conditioning for switches/exp (≤10 kΩ ✅)</td>
+          <td>Firmware via Hotone app/USB ✅</td></tr>
+        <tr><td class="dev">Boss FS-1-WL</td>
+          <td>MCU + <b>dual-channel Bluetooth module</b> (INSTRUMENT + Smartphone/PC) ✅ behavior</td>
+          <td>— (no audio path)</td>
+          <td>3 internal switches + 2× CTL + 1× EXP jack conditioning ✅</td>
+          <td>BOSS system program (current: v1.10b ✅) via editor apps</td></tr>
+        <tr><td class="dev">MeloAudio MIDI Commander</td>
+          <td><b>STM32 MCU ✅</b> — confirmed by its ST DFU/DfuSe update path (STSW-STM32080); F-series, exact variant ❓</td>
+          <td>— (no audio path)</td>
+          <td>2× expression ADC inputs + 2 switches</td>
+          <td><b>ST DFU bootloader + open-source community firmware ✅</b> — the most hackable device here</td></tr>
+        <tr><td class="dev">Morningstar MC6 MKII</td>
+          <td>MCU with <b>USB host capability</b> ✅ (host implies OTG-capable controller ❓ part)</td>
+          <td>— (no audio path)</td>
+          <td>6–8 switches, 2× expression inputs</td>
+          <td>Editor + updater from Morningstar — very active development ✅ (read release notes: v3.12 clock bug ✅)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:1.4rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+    <div class="block" style="border-left:4px solid var(--green)">
+      <h4>🧠 Fixed-function vs programmable</h4>
+      <p style="font-size:.85rem; color:var(--muted)">UCG102's single-chip design has no firmware surface — nothing to update,
+      nothing to corrupt. At the other extreme, MIDI Commander (STM32 + DFU) and MC6 MKII are fully reprogrammable:
+      the same property that enables community firmware also enables bricking.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--orange)">
+      <h4>⚡ Where the DSP lives matters</h4>
+      <p style="font-size:.85rem; color:var(--muted)">Devices whose processor runs the real-time chain (iRig UA, Zoom, GT-1, MVi)
+      make Android latency irrelevant for monitoring. Devices with no DSP (UCG102, UMC202HD, UR12) rely on analog direct
+      monitoring — or suffer tablet round-trip latency.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--pink)">
+      <h4>🔧 Firmware-update risk ranking</h4>
+      <p style="font-size:.85rem; color:var(--muted)">Lowest risk: fixed-function (UCG102) and mature Boss/Zoom units.
+      Highest: MIDI Commander early batches lacking DFU 🔎 and actively-developed Morningstar firmware (pin known-good
+      versions ✅).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ USB -->
+<section id="usb">
+  <h2><span class="dot" style="background:var(--orange)"></span>USB details</h2>
+  <p class="section-sub">Version, speed, class compliance, what interfaces the device exposes on the bus, connector, and bus-power
+     behavior, and vendor/product IDs — the columns that decide whether it plugs into the Tab A9+'s single USB-C port and cooperates with Android.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Device</th><th>USB version / speed</th><th>Class compliance</th><th>USB interfaces exposed</th><th>Connector</th><th>VID : PID</th><th>Bus power</th><th>USB quirks &amp; notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dev">UCG102</td>
+          <td>USB 1.1 full-speed · 12 Mbps ✅</td><td>USB Audio Class 1.0 ✅</td>
+          <td>Audio only — isochronous IN + OUT</td><td>Captive USB-A plug on cable ✅</td>
+          <td class="vid">0x0d8c ❓ (C-Media class) · PID: measure</td><td>Low draw ❓</td>
+          <td>No MIDI/HID endpoints at all — simplest possible enumeration; 16-bit/48 kHz ceiling ✅</td></tr>
+        <tr><td class="dev">UMC202HD</td>
+          <td>USB 2.0 high-speed · 480 Mbps ✅</td><td>USB Audio Class 2.0, driverless ✅</td>
+          <td><b>Composite: audio + MIDI</b></td><td>USB-B</td>
+          <td class="vid">0x1397 🔎 (Behringer) · PID: measure</td><td>Bus — may need hub ⚡</td>
+          <td>⚠️ On Android, apps must claim the audio interface only and ignore MIDI (GT-1 lesson applies)</td></tr>
+        <tr><td class="dev">iRig UA</td>
+          <td>USB full-speed ❓</td><td>USB audio class ✅</td>
+          <td>Audio</td><td>Captive micro-USB plug (device side) — tablet is host via OTG</td>
+          <td class="vid">0x1392 ❓ (IK Multimedia) · PID: measure</td><td>Bus</td>
+          <td>DSP is internal to the device; generic apps receive audio only, FX control needs IK app</td></tr>
+        <tr><td class="dev">iRig Stream</td>
+          <td>USB 2.0 ❓ speed</td><td>USB audio class ✅</td>
+          <td>Audio + device-side loopback routing</td><td>USB-C on current revision ✅ (older micro-USB revs exist)</td>
+          <td class="vid">0x1392 ❓ (IK Multimedia) · PID: measure</td><td>Bus</td>
+          <td>Loopback is hardware routing, not an Android feature — switch off when the looper plays itself</td></tr>
+        <tr><td class="dev">Zoom G3x</td>
+          <td>USB 2.0 ✅</td><td>Audio class in USB-audio mode ✅ (listed in Android DB)</td>
+          <td>Audio (USB MIDI exposure ❓)</td><td>Mini/micro-B ❓ per revision</td>
+          <td class="vid">0x204d 🔎 (Zoom) · PID: measure</td><td><b>Self-powered ✅</b> — PSU/AA; USB is data-only</td>
+          <td>No load on the tablet port — good for power budget; select USB audio mode on the pedal ❓</td></tr>
+        <tr><td class="dev">Zoom G5 / G5n</td>
+          <td>USB 2.0 ✅</td><td>Audio class ✅</td>
+          <td>Audio (HiRes modes firmware-dependent ❓)</td><td>❓ per model</td>
+          <td class="vid">0x204d 🔎 (Zoom) · PID: measure</td><td><b>Self-powered ✅</b></td>
+          <td>Pin down 44.1/48 kHz vs HiRes behavior before a gig ❓</td></tr>
+        <tr><td class="dev">Boss GT-1</td>
+          <td>USB 2.0 ✅</td><td>Audio + MIDI classes ✅</td>
+          <td><b>Composite: audio + MIDI</b> ✅</td><td>Mini-B ❓</td>
+          <td class="vid">0x0582 ✅ (Roland/BOSS) · PID: measure</td><td><b>Self-powered ✅</b> — 4×AA or PSA</td>
+          <td>⚠️ Documented Android quirk: "requires disabling USB MIDI" ✅ — same claim-audio-only rule</td></tr>
+        <tr><td class="dev">Scarlett Solo 3g</td>
+          <td>USB 2.0 high-speed ✅</td><td>USB Audio Class 2.0 ✅</td>
+          <td>Audio only</td><td>USB-B</td>
+          <td class="vid">0x1235 ✅ (Focusrite) · PID: measure</td><td><b>~500 mA ⚡</b> ✅🔎 — hungry</td>
+          <td>Powered hub (≥500 mA wall rating) effectively mandatory on tablets ✅</td></tr>
+        <tr><td class="dev">Yamaha AG06</td>
+          <td>USB 2.0 high-speed ✅</td><td>Class-compliant ✅ (24-bit/192 kHz ✅)</td>
+          <td>Audio + device-side loopback routing</td><td>Micro-B ❓</td>
+          <td class="vid">0x0499 ✅ (Yamaha) · PID: measure</td><td>Bus ✅ — power-bank friendly ✅</td>
+          <td>Works from the tablet port or a power bank; loopback is a hardware button</td></tr>
+        <tr><td class="dev">Steinberg UR12</td>
+          <td>USB 2.0 ✅</td><td>Class-compliant ✅</td>
+          <td>Audio only</td><td>USB-B ❓</td>
+          <td class="vid">0x0499 ✅ (Yamaha/Steinberg) · PID: measure</td><td>Bus, low draw ✅</td>
+          <td>No MIDI endpoints; RCA-out-only output topology</td></tr>
+        <tr><td class="dev">Shure MVi</td>
+          <td>USB full-speed ❓</td><td>USB audio class ✅</td>
+          <td>Audio</td><td>Captive Lightning + USB-A path 🔎</td>
+          <td class="vid">vendor ❓ · PID: measure</td><td>Bus</td>
+          <td>DSP parameters persist in device flash — app only writes config ✅</td></tr>
+        <tr><td class="dev">Hotone Ampero Control</td>
+          <td>USB full-speed ❓</td><td>USB MIDI class ✅</td>
+          <td>MIDI (+ config over USB)</td><td>❓</td>
+          <td class="vid">vendor ❓ · PID: measure</td><td>5 V USB · <b>100 mA max ✅</b> (or 9–18 V DC ✅)</td>
+          <td>BT LE is the primary tablet path 📻 (one client at a time ✅); USB used for power/config/DIN-free rigs</td></tr>
+        <tr><td class="dev">Boss FS-1-WL</td>
+          <td>USB full-speed ✅</td><td><b>USB MIDI class ✅ — HID not supported over USB ✅</b></td>
+          <td>MIDI only</td><td>USB-B ✅</td>
+          <td class="vid">0x0582 ✅ (Roland/BOSS) · PID: measure</td><td><b>Not bus-powered ✅</b> — 2×AAA (14 h @ 65 mA ✅) or PSA</td>
+          <td>Over Bluetooth it does BLE MIDI <i>and</i> HID keyboard ✅; over wire it is MIDI-only</td></tr>
+        <tr><td class="dev">MeloAudio MIDI Commander</td>
+          <td>USB 1.1 full-speed ✅</td><td>USB MIDI class ✅</td>
+          <td>MIDI</td><td>Mini-B ❓</td>
+          <td class="vid">vendor ❓ · PID: measure</td><td>Bus ✅</td>
+          <td>DFU bootloader present in later batches 🔎 — early units risk bricking on update</td></tr>
+        <tr><td class="dev">Morningstar MC6 MKII</td>
+          <td>USB 2.0 ✅</td><td>USB MIDI class ✅</td>
+          <td>MIDI — <b>device AND host modes ✅</b></td><td>❓</td>
+          <td class="vid">vendor ❓ · PID: measure</td><td>USB / DC ❓</td>
+          <td>Host mode is the outlier: it can drive other MIDI gear, or host a BT MIDI dongle 📻 so the tablet keeps its port ✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:1.4rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+    <div class="block" style="border-left:4px solid var(--blue)">
+      <h4>🔀 Host vs device</h4>
+      <p style="font-size:.85rem; color:var(--muted)">The Tab A9+ is always the <b>USB host</b> (USB-C OTG); every device here
+      enumerates as a peripheral. The one exception is the MC6 MKII's host mode ✅ — the controller itself hosts gear or a
+      BT dongle, keeping the tablet's role simple.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--yellow)">
+      <h4>⚡ OTG power budget</h4>
+      <p style="font-size:.85rem; color:var(--muted)">A tablet port supplies limited current. Scarlett Solo (~500 mA ⚡) and
+      hub-shared rigs need a <b>powered hub</b>; the Zoom/Boss pedals are self-powered (data-only USB ✅) and cost the tablet
+      nothing; bus-powered controllers draw ≤100 mA ✅.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--red)">
+      <h4>⚠️ Composite devices</h4>
+      <p style="font-size:.85rem; color:var(--muted)">UMC202HD and GT-1 expose <b>audio + MIDI</b> as one USB device. Android
+      apps that naively claim the whole device misbehave (documented ✅ for GT-1). Rule for our own looper app: enumerate
+      interfaces, claim audio only, make MIDI opt-in.</p>
+    </div>
+    <div class="block" style="border-left:4px solid var(--teal)">
+      <h4>✅ The USB ritual</h4>
+      <p style="font-size:.85rem; color:var(--muted)">1) Connect devices <b>before</b> launching the looper app (detection is
+      unreliable otherwise ✅). 2) Airplane mode for gigs. 3) Disable battery optimization for the app. 4) Run interfaces at
+      44.1/48 kHz — the rates Android and these devices handle most stably.</p>
+    </div>
+  
+    <div class="block" style="border-left:4px solid #67e8f9">
+      <h4>🧪 Measuring VID:PID (fill the ❓ cells)</h4>
+      <p style="font-size:.85rem; color:var(--muted)">
+        • Linux PC: plug in, run <code>lsusb</code>, then <code>lsusb -v -d vid:pid</code> for full descriptors.<br>
+        • On the tablet: Termux → <code>pkg install lsusb</code> → <code>lsusb</code> (reads /sys/bus/usb/devices, no root).<br>
+        • Via ADB from a computer: <code>adb shell dumpsys usb</code> lists attached devices with vendor/product IDs.<br>
+        • Then put the IDs in a <b>quirks database</b> in the looper app: auto-apply composite-device claiming rules,
+        friendly device names, and known-good sample rates per VID:PID.
+      </p>
+    </div>
+</div>
+</section>
+
+<!-- ============================================================ SCENARIOS -->
+<section id="scenarios">
+  <h2><span class="dot" style="background:var(--green)"></span>Which one for me?</h2>
+  <p class="section-sub">Scenario-based picks distilled from the analysis above.</p>
+  <div class="scen-grid">
+    <div class="scen a-blue" style="--acc:var(--blue)">
+      <h3>💰 Ultra-budget guitar looper</h3>
+      <p><b>UCG102 + MIDI Commander</b> (powered hub) · ~$110. Dry monitoring covers latency; expression inputs as a bonus.</p>
+    </div>
+    <div class="scen a-orange" style="--acc:var(--orange)">
+      <h3>🎯 Clean live rig (recommended)</h3>
+      <p><b>Zoom G3x + Ampero Control (BT)</b> · ~$270. Pedal processes guitar with zero tablet latency; wireless feet; port stays free.</p>
+    </div>
+    <div class="scen a-green" style="--acc:var(--green)">
+      <h3>🎤 Voice + guitar, max quality</h3>
+      <p><b>Scarlett Solo or AG06 + FS-1-WL</b>. Direct monitoring / analog mixing; HID mode as app-agnostic control fallback.</p>
+    </div>
+    <div class="scen a-teal" style="--acc:var(--teal)">
+      <h3>🎸 Latency-immune tone</h3>
+      <p><b>iRig UA</b> — amp sim in the dongle, tablet just records. Simplest single-device answer to Android latency.</p>
+    </div>
+    <div class="scen a-purple" style="--acc:var(--purple)">
+      <h3>🎛 Full performance instrument</h3>
+      <p><b>MC6 MKII (BT dongle) + Zoom G5n</b>. Pages/banks of loop actions; USB host absorbs your existing MIDI gear.</p>
+    </div>
+    <div class="scen a-cyan" style="--acc:var(--cyan,#67e8f9)">
+      <h3>🛠 Tinkerer's rig</h3>
+      <p><b>MIDI Commander (community fw) + UMC202HD</b>. Everything hackable, everything documented — at the cost of vendor support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SOURCES -->
+<section id="sources">
+  <h2><span class="dot" style="background:var(--muted)"></span>Sources &amp; confidence</h2>
+  <p class="section-sub">Every claim in this page carries the same confidence labels as the per-device docs:
+     ✅ verified from official specs and the eXtream SD Android compatibility database · 🔎 reported by users/repair channels · ❓ inferred (manufacturer-unpublished).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>What it establishes</th></tr></thead>
+      <tbody>
+        <tr><td><a style="color:var(--blue)" href="https://www.extreamsd.com/index.php/technology/usb-audio-driver">eXtream SD USB audio driver page</a></td><td>The Android/USB-interface compatibility database — device work/not-work lists, power caveats, GT-1 "disable USB MIDI" note</td></tr>
+        <tr><td>boss.info — FS-1-WL product &amp; specs</td><td>Full verified spec sheet: dual BT channels, MIDI/HID modes, AAA/65 mA/14 h, TRS MIDI, expansion jacks</td></tr>
+        <tr><td>hotone.com — Ampero Control page</td><td>Full verified specs: 16 msgs/switch, 100 banks, 9–18 V/USB 100 mA, BT ≤5 m, THRU limitations</td></tr>
+        <tr><td>diyAudio UMC202HD measurement thread</td><td>MIDAS preamp = op-amp stack + discrete front end 🔎</td></tr>
+        <tr><td>github.com/harvie256/midi-commander-custom</td><td>STM32 confirmation (DFU/DfuSe), community firmware, early-batch DFU caveats</td></tr>
+        <tr><td>help.morningstar.io</td><td>Phone-connection methods, v3.12 MIDI clock firmware issue</td></tr>
+        <tr><td>zoomcorp.com manuals, boss.info support, focusrite.com, steinberg.net, yamaha.com, shure.com, behringer.com, ikmultimedia.com</td><td>Official manuals and support portals per device</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Looper project hardware reference · generated Nov 2026 · companion to the <code>audio-interfaces/</code> and <code>foot-controllers/</code> README library<br>
+  Confidence: ✅ verified · 🔎 reported · ❓ inferred — verify ❓ items on physical hardware before relying on them.<br>Photos © respective manufacturers, sourced from official product pages and dealers; a few devices keep hand-drawn SVG illustrations where no photo could be fetched (iRig UA, MIDI Commander).</p>
+</footer>
+
+</main>
+
+<a class="top-btn" href="#top">↑ Top</a>
+
+<script>
+  // category filter for the at-a-glance table
+  const chips = document.querySelectorAll('#filters .chip');
+  const rows  = document.querySelectorAll('#mainTable tbody tr');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.f;
+    rows.forEach(r => { r.style.display = (f === 'all' || r.dataset.cat === f) ? '' : 'none'; });
+  }));
+</script>
+</body>
+</html>

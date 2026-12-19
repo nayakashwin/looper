@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Dark blue three-switch wireless foot controller">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#1d2a52"/><stop offset="100%" stop-color="#0a0f22"/></radialGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123a4e"/><stop offset="100%" stop-color="#1b2c66"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d7dee9"/><stop offset="100%" stop-color="#98a3b8"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b3450"/><stop offset="100%" stop-color="#161c2e"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<ellipse cx="320" cy="220" rx="280" ry="125" fill="#a78bfa" opacity=".08"/>
+<ellipse cx="320" cy="300" rx="225" ry="20" fill="#000" opacity=".45"/>
+<rect x="140" y="190" width="360" height="102" rx="20" fill="url(#dark)"/><rect x="140" y="190" width="360" height="102" rx="20" fill="#2a3c69" opacity=".35"/><circle cx="206" cy="206" r="9" fill="#4da3ff" opacity=".25"/><circle cx="206" cy="206" r="4" fill="#4da3ff"/><circle cx="309" cy="206" r="9" fill="#a78bfa" opacity=".25"/><circle cx="309" cy="206" r="4" fill="#a78bfa"/><circle cx="412" cy="206" r="9" fill="#fbbf24" opacity=".25"/><circle cx="412" cy="206" r="4" fill="#fbbf24"/><rect x="165" y="215" width="82" height="52" rx="14" fill="#2e3f61" stroke="#45568a" stroke-width="2"/><rect x="165" y="215" width="82" height="16" rx="14" fill="#3d5280" opacity=".8"/><rect x="268" y="215" width="82" height="52" rx="14" fill="#2e3f61" stroke="#45568a" stroke-width="2"/><rect x="268" y="215" width="82" height="16" rx="14" fill="#3d5280" opacity=".8"/><rect x="371" y="215" width="82" height="52" rx="14" fill="#2e3f61" stroke="#45568a" stroke-width="2"/><rect x="371" y="215" width="82" height="16" rx="14" fill="#3d5280" opacity=".8"/><circle cx="472" cy="240" r="8" fill="#0b0f1a" stroke="#5b6684" stroke-width="3"/>
+</svg>

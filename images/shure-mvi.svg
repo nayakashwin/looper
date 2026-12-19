@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Flat microphone interface with glossy touch panel">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#1d2a52"/><stop offset="100%" stop-color="#0a0f22"/></radialGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123a4e"/><stop offset="100%" stop-color="#1b2c66"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d7dee9"/><stop offset="100%" stop-color="#98a3b8"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b3450"/><stop offset="100%" stop-color="#161c2e"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<ellipse cx="320" cy="220" rx="280" ry="125" fill="#2dd4bf" opacity=".08"/>
+<ellipse cx="320" cy="300" rx="225" ry="20" fill="#000" opacity=".45"/>
+<path d="M 470 226 C 530 230 558 258 582 296" stroke="#232a3a" stroke-width="6" fill="none"/><rect x="180" y="176" width="290" height="96" rx="18" fill="url(#dark)"/><rect x="180" y="176" width="290" height="34" rx="18" fill="#ffffff" opacity=".06"/><circle cx="233" cy="225" r="24" fill="#0f1420" stroke="#4a5470" stroke-width="4"/><circle cx="233" cy="225" r="14" fill="#1a2130"/><circle cx="233" cy="218" r="2" fill="#5b6684"/><circle cx="226" cy="231" r="2" fill="#5b6684"/><circle cx="240" cy="231" r="2" fill="#5b6684"/><rect x="278" y="202" width="64" height="46" rx="8" fill="url(#scr)" stroke="#3a445f" stroke-width="3"/><rect x="286" y="210" width="48" height="6" rx="3" fill="#3ddad0" opacity=".6"/><circle cx="385" cy="225" r="10" fill="#0b0f1a" stroke="#39445e" stroke-width="3"/>
+</svg>

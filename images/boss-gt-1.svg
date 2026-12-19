@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Slim angular black multi-effects pedal">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#1d2a52"/><stop offset="100%" stop-color="#0a0f22"/></radialGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123a4e"/><stop offset="100%" stop-color="#1b2c66"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d7dee9"/><stop offset="100%" stop-color="#98a3b8"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b3450"/><stop offset="100%" stop-color="#161c2e"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<ellipse cx="320" cy="220" rx="280" ry="125" fill="#fbbf24" opacity=".08"/>
+<ellipse cx="320" cy="300" rx="225" ry="20" fill="#000" opacity=".45"/>
+<polygon points="130,265 510,265 545,200 460,160 180,160 110,215" fill="url(#dark)"/><rect x="190" y="218" width="58" height="34" rx="9" fill="#0d1220" stroke="#39445e" stroke-width="2"/><rect x="197" y="225" width="44" height="20" rx="6" fill="#151c2c"/><rect x="190" y="244" width="58" height="4" rx="2" fill="#fbbf24" opacity=".85"/><rect x="268" y="218" width="58" height="34" rx="9" fill="#0d1220" stroke="#39445e" stroke-width="2"/><rect x="275" y="225" width="44" height="20" rx="6" fill="#151c2c"/><rect x="268" y="244" width="58" height="4" rx="2" fill="#fbbf24" opacity=".85"/><circle cx="215" cy="185" r="11" fill="#10151f" stroke="#3a445f" stroke-width="2"/><circle cx="215" cy="185" r="6" fill="#1c2436"/><line x1="215" y1="177" x2="215" y2="181" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="245" cy="185" r="11" fill="#10151f" stroke="#3a445f" stroke-width="2"/><circle cx="245" cy="185" r="6" fill="#1c2436"/><line x1="245" y1="177" x2="245" y2="181" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><rect x="355" y="205" width="72" height="28" rx="8" fill="#0b0f1a" stroke="#3a445f" stroke-width="3"/><rect x="360" y="210" width="62" height="18" rx="5" fill="url(#scr)"/><rect x="367" y="217" width="36" height="6" rx="3" fill="#3ddad0" opacity=".7"/><rect x="367" y="229" width="23" height="6" rx="3" fill="#7aa2ff" opacity=".6"/><polygon points="420,180 495,163 522,178 447,196" fill="#0d1220" stroke="#39445e" stroke-width="2"/><line x1="470" y1="196" x2="470" y2="212" stroke="#39445e" stroke-width="3"/>
+</svg>
