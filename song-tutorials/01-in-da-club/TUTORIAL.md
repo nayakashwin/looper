@@ -15,6 +15,9 @@ figure — perfect as the first loop of the medley because it sets a calm tempo
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5. Blocks are
 > labeled **exact** (sourced) or **approximate** (by ear — verify against the record).
 
+> **Keys to press:** [picture of this song's keys](../keys/01-in-da-club.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/01-in-da-club.txt](../keys/01-in-da-club.txt)
+
 **LPK25 · right hand — the hook.** The whole song is one syncopated two-note riff
 (8notes): two notes a minor third apart, both landing off the beat — the first
 note of each pair on the "and" of the beat:
@@ -40,8 +43,12 @@ Transport: **pad 6** rec/stop, **pad 7** overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-c
+./looper --bpm 91 --click --lead-voice ep --pad-record
 ```
+
+> **Lead voice:** `ep` — warm electric-piano stabs for the hook. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or tap it in: **`T` ×4** in time with the hook, then **`K`** if the click isn't
 already on. At 91 BPM one bar ≈ 2.64 s — your first `SPACE` press becomes the

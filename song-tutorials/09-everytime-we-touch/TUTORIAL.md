@@ -14,6 +14,9 @@ right next to Better Off Alone in tempo, so the medley flows.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/09-everytime-we-touch.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/09-everytime-we-touch.txt](../keys/09-everytime-we-touch.txt)
+
 **LPK25 · right hand — the hook.** Key: **F minor** (141–142 BPM). The opening
 phrase (approximate):
 
@@ -37,8 +40,12 @@ beat; **pad 5** clap on 2 and 4; **pad 4** open hat on every off-beat. Transport
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 142 --click
+./looper --bpm 142 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the Cascada eurodance lead. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.69 s.
 

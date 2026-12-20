@@ -16,6 +16,9 @@ everything live, or print just the left-hand stride as a safety net.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/17-the-entertainer.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/17-the-entertainer.txt](../keys/17-the-entertainer.txt)
+
 **LPK25 · right hand — the melody (exact, piano.org).** The source writes it in
 the D4–E6 range — too high for the LPK25, so play everything one to two octaves
 lower:
@@ -39,8 +42,12 @@ soft **pad 3** hat on beats 1, 5, 9, 13 is the maximum.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 120 --click
+./looper --bpm 120 --click --lead-voice piano --pad-record
 ```
+
+> **Lead voice:** `piano` — it's a rag, written for piano. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4** at ≈120, **`K`** while building — **click off for the
 performance** (ragtime breathes; a click fights the swing). First `SPACE` =
@@ -115,7 +122,8 @@ downbeats. The LPK25's velocity sensitivity is your swing.
   idle.
 - If you want a "finale" gesture: pad 5 (clap) on beats 2 and 4 for the last
   pass only, like an audience joining in. Optional.
-- `--pad-record` not needed — nothing to record.
+- `--pad-record` is on, but a solo piano piece has no beat to print — it would
+  only capture the optional clap finale above.
 
 ## 9 · Arrange & perform (the penultimate flex)
 

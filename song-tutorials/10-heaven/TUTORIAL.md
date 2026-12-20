@@ -15,6 +15,9 @@ the vocal melody) over it. It's also the song the comments kept asking about at
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/10-heaven.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/10-heaven.txt](../keys/10-heaven.txt)
+
 **LPK25 · right hand — the vocal melody.** Key: **C major** (LetterNotePlayer),
 ≈132 BPM. The melody opens (approximate):
 
@@ -38,8 +41,12 @@ rec/stop, **pad 7** overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 138 --click
+./looper --bpm 138 --click --lead-voice ep --pad-record
 ```
+
+> **Lead voice:** `ep` — the warm keys of the dance-ballad. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.74 s.
 

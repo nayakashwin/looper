@@ -14,6 +14,9 @@ pad-forward tutorial in the set.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/11-yeah.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/11-yeah.txt](../keys/11-yeah.txt)
+
 **LPK25 · right hand — the stab riff.** G-minor territory. The opening figure
 (roovemusic, as written): **D5 A#4 D5 A#4 D5 A#4 A5 Bb5** — that's above the
 LPK25's C5 top, so play it an octave down:
@@ -39,8 +42,12 @@ crunk stutter); **pad 2** snare doubling the clap on 2 and 4. Transport:
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 105 --click
+./looper --bpm 105 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the synth-brass hook of the Usher track. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 2.29 s.
 
@@ -101,9 +108,8 @@ downbeats, soften the pickups.
 - **Pad 5 (clap) on beats 2 and 4** — live, every bar. That's the crunk.
 - Pad 5 double-time into section changes (a clap "roll" into the drop).
 - Pad 6 = rec/stop, pad 7 = overdub, pad 8 = drop.
-- Pads are live-only by default — perfect here, because the claps are a
-  *performance* layer, not a printed groove. If you want them recorded:
-  `./looper --pad-record`.
+- `--pad-record` is on: print the clap groove into a track, or play the claps
+  live as a *performance* layer — your call.
 
 ## 9 · Arrange & perform
 

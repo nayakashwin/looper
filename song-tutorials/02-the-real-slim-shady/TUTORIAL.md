@@ -1,6 +1,8 @@
 # 2 — The Real Slim Shady — Eminem
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:10**
+> **Demo:** [slim-shady-demo.mp4](slim-shady-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** hip-hop / comedy rap · **≈ BPM:** 104 · **Key:** minor (*verify with
 > `P`*) · **Feel:** 4/4
 
@@ -12,6 +14,9 @@ on the LPK25 it's a short, staccato right-hand line over a boom-bap beat.
 
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
+
+> **Keys to press:** [picture of this song's keys](../keys/02-the-real-slim-shady.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/02-the-real-slim-shady.txt](../keys/02-the-real-slim-shady.txt)
 
 **LPK25 · right hand — the riff.** Key: **C minor** (ChordU: Cm G Fm Eb Ab F Bb).
 The hook (approximate, from a theory-breakdown transcript):
@@ -34,8 +39,12 @@ Transport: **pad 6** rec/stop, **pad 7** overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 104 --click
+./looper --bpm 104 --click --lead-voice piano --pad-record
 ```
+
+> **Lead voice:** `piano` — the dry piano tone of the beat. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4** in time, **`K`** for the click. First `SPACE` = downbeat.
 
@@ -95,7 +104,7 @@ If your first pass is sloppy, **`C`** to clear and re-record — at 104 BPM a ba
 - Pad 6 = rec/stop, pad 7 = overdub, pad 8 = mute-all (your drop).
 - Fills: pad 2 (snare) on the last beat of every second bar; pad 5 (clap) doubling
   the snare for a harder backbeat.
-- Default is live-only fills; `--pad-record` writes them into takes.
+- `--pad-record` is on — fills played while a track records are written into the take.
 
 ## 9 · Arrange & perform
 

@@ -15,6 +15,9 @@ grid harder than any other song here.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/07-sandstorm.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/07-sandstorm.txt](../keys/07-sandstorm.txt)
+
 **LPK25 · right hand — the melody.** Key: **E minor**. The main riff is a
 repeated-note figure by design — the famous "dee dee dee dee":
 
@@ -45,8 +48,12 @@ overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 136 --click
+./looper --bpm 136 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the Darude trance lead. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.76 s — short bars, so
 record the melody in one clean pass.

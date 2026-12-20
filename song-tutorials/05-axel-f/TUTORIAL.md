@@ -15,6 +15,9 @@ playable.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/05-axel-f.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/05-axel-f.txt](../keys/05-axel-f.txt)
+
 **LPK25 · right hand — the riff.** Key: **F minor**. The sequence (gtdb.org
 transcription, approximate):
 
@@ -38,8 +41,12 @@ overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 126 --click
+./looper --bpm 126 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the Beverly Hills Cop synth-riff sound. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.90 s.
 

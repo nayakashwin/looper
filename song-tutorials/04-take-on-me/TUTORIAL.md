@@ -15,6 +15,9 @@ of the set.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/04-take-on-me.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/04-take-on-me.txt](../keys/04-take-on-me.txt)
+
 **LPK25 · right hand — the arpeggio riff.** A-major territory. The common letter
 transcription (muzikum), kept in the LPK25's range — if your source sits an
 octave higher, drop the whole figure:
@@ -40,8 +43,12 @@ all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 85 --click
+./looper --bpm 85 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the 80s synth-pop lead of the original. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 2.82 s — the longest bars
 in the medley so far; let the click settle before you play.

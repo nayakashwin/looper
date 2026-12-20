@@ -16,6 +16,9 @@ teflon.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/12-blinding-lights.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/12-blinding-lights.txt](../keys/12-blinding-lights.txt)
+
 **LPK25 · right hand — the riff.** The letter transcription (easyletternotes) is
 in **C minor** — if your ear lands on F♯/F minor (the other common transcription),
 transpose everything below to that root; the shapes are what matter:
@@ -39,8 +42,12 @@ off-beats. Transport: **pad 6** rec/stop, **pad 7** overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 171 --click
+./looper --bpm 171 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the 80s synth-pop of The Weeknd's track. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.40 s — the shortest
 bars in the medley. Record in one pass; there's no time to think mid-take.

@@ -19,6 +19,9 @@ There's no transcription here — this is your song. But a blank LPK25 is
 intimidating, so here's a concrete starting point you can perform as-is or
 mutate:
 
+> **Keys to press:** [picture of this song's keys](../keys/15-cyran-original.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/15-cyran-original.txt](../keys/15-cyran-original.txt)
+
 **LPK25 · right hand — a starting riff (A minor).** Six notes, two bars:
 
 ```
@@ -44,8 +47,12 @@ are the reference:
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 120 --click
+./looper --bpm 120 --click --lead-voice piano --pad-record
 ```
+
+> **Lead voice:** `piano` to start — or `saw` if the song turns electronic. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 (120 is a neutral starting point. Change it to the tempo your idea wants.)
 First `SPACE` = downbeat.

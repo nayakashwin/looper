@@ -18,6 +18,9 @@ loop.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/16-tarantella-napoletana.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/16-tarantella-napoletana.txt](../keys/16-tarantella-napoletana.txt)
+
 **LPK25 · right hand — the run.** The opening phrase (8notes, approximate — the
 common transcription is in A minor; roovemusic's G-major variant fits the same
 shape):
@@ -58,8 +61,12 @@ Recommendation: **option 1.** Set a fast 4/4 tempo and play the run.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 150 --click
+./looper --bpm 150 --click --lead-voice piano --pad-record
 ```
+
+> **Lead voice:** `piano` — the tarantella is a piano piece. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4** at whatever speed your hands can sustain (start at 140, push to
 160). First `SPACE` = downbeat. **Keep `K` off for the performance** — the click

@@ -16,6 +16,9 @@ the perfect place to end: minimal, moody, and over before you know it.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/18-organ-donor.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/18-organ-donor.txt](../keys/18-organ-donor.txt)
+
 **LPK25 · right hand — the hook.** The hook is ~8 notes from Giorgio Moroder's
 "Tears" (1972), flipped and re-sequenced (WhoSampled/Spectrum); the source is in
 **B♭ major**, but the figure is voiced dark. No reliable letter transcription
@@ -43,8 +46,12 @@ overdub, **pad 8** mute all.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 92 --click
+./looper --bpm 92 --click --lead-voice organ --pad-record
 ```
+
+> **Lead voice:** `organ` — the DJ Shadow organ hook. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4** at ≈92, **`K`**. First `SPACE` = downbeat. Bar ≈ 2.61 s — long,
 slow bars; let the click settle, don't rush.

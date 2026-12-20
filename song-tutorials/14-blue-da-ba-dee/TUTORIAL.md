@@ -15,6 +15,9 @@ infectious, and a good place to let your hands relax before the finale block.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/14-blue-da-ba-dee.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/14-blue-da-ba-dee.txt](../keys/14-blue-da-ba-dee.txt)
+
 **LPK25 · right hand — the "da ba dee" hook.** G minor (bze piano/Amosdoll,
 approximate). The main figure, ×3 — four notes per bar, even 8ths, around middle
 C (drop any note outside the LPK25's C3–C5 span an octave):
@@ -38,8 +41,12 @@ line), low and steady. Chords: Gm – F – Eb – Cm.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 99 --click
+./looper --bpm 99 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the Eiffel 65 synth lead. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 2.42 s.
 

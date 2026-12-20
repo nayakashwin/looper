@@ -15,6 +15,9 @@ this one programs cleanly.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/13-humble.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/13-humble.txt](../keys/13-humble.txt)
+
 **LPK25 · right hand — the riff.** Two chords only — Eb minor and Ab minor
 (Splice) — one aggressive figure (approximate):
 
@@ -38,8 +41,12 @@ hat on 16ths with rolls on the "a" of 4. Transport: **pad 6** rec/stop,
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 150 --click
+./looper --bpm 150 --click --lead-voice piano --pad-record
 ```
+
+> **Lead voice:** `piano` — the dry, dark piano of the beat. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.60 s. Note: the *feel*
 is half-time (75), but the grid runs at 150 — the snare lands on beat 3, which

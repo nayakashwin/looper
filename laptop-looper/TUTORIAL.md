@@ -219,6 +219,11 @@ Either way:
   how you get stabs instead of sustained chords.
 - If the lead is drowning the rest, `--lead 0.7` (or lower) sets its level —
   applied identically to what you hear and what gets recorded.
+- **Match the timbre to the record.** <kbd>V</kbd> cycles the lead voice —
+  `piano` for ballads and R&B, `saw` for 80s synth-pop (the Axel F / Take On Me /
+  Blinding Lights sound), `ep` for electric piano, `organ` for organ hooks,
+  `square` for retro. What you hear is what gets recorded, so pick the voice
+  *before* you lay down the hook.
 
 ---
 
@@ -395,6 +400,7 @@ R      overdub in/out        S  stop        M  mute track
 A      mute all (recall)     U  unmute all  C  clear track
 X      clear all             E  export      N  mic monitor
 K      click                 T  tap tempo   B  beat view
+V      lead voice (piano/saw/square/ep/organ)
 [ ]    input gain            , .  output    Q  quit
 TAB    LOOP/CHORDS/BASS/DRUMS editors      ?  help
 
@@ -405,7 +411,8 @@ editors: arrows move, Z clear step, X clear instrument, SPACE audition
 
 LPD8    1-5 kick/snare/hat/open/clap (live; --pad-record to record)
         6 rec/stop   7 overdub   8 mute-all
-LPK25   live lead voice, velocity-sensitive, records into REC/OVERDUB
+LPK25   live lead voice, velocity-sensitive, records into REC/OVERDUB;
+        V cycles its timbre (piano/saw/square/ep/organ) or --lead-voice at launch
 ```
 
 The whole method in one sentence: **set the tempo, print or play the hook,

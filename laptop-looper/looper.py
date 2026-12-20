@@ -190,14 +190,34 @@ def render_event(kind: str, event, n0: int, n1: int, note_len: int,
     return (out * _env(idx, note_len, sr, 0.001, 0.0) * 0.5).astype(np.float32)
 
 
-def render_lead(note: int, vel: int, n0: int, n1: int, note_len: int,
-                sr: int) -> np.ndarray:
+# Lead-voice timbres for the LPK25 keys. "piano" is the original additive tone;
+# the rest are synth voices for the 80s/pop repertoire in the tutorial set, so a
+# song's loop can sound like the record instead of like a music-box piano.
+#   piano  — additive tone, harmonics decay like a struck string (the default)
+#   saw    — band-limited sawtooth, the classic 80s synth lead
+#   square — band-limited square (odd harmonics), retro/chip
+#   ep     — electric piano: sustained fundamental + fast-decaying tine strike
+#   organ  — drawbar organ: a steady harmonic stack, no decay while held
+# SUSTAINED voices hold a steady level while the key is down and are not culled
+# after LEAD_TAIL; VOICE_RELEASE is the fade after key-up (seconds) and VOICE_GAIN
+# the output trim — both _render_lead and render_lead read them, so the two sides
+# always agree on the release length.
+LEAD_VOICES = ("piano", "saw", "square", "ep", "organ")
+SUSTAINED_VOICES = ("saw", "square", "ep", "organ")
+VOICE_RELEASE = {"piano": 0.02, "saw": 0.08, "square": 0.08,
+                 "ep": 0.15, "organ": 0.12}
+VOICE_GAIN = {"piano": 0.20, "saw": 0.18, "square": 0.16,
+              "ep": 0.24, "organ": 0.22}
+
+
+def render_lead(note: int, vel: int, n0: int, n1: int, note_len: int | None,
+                sr: int, voice: str = "piano") -> np.ndarray:
     """Render note-local samples [n0, n1) of a live lead voice — the LPK25 keys.
 
-    A piano-ish additive tone: the fundamental plus a few harmonics, each
-    decaying a little faster than the one below it, so the note is bright on the
-    attack and mellows as it rings. Velocity scales both the level and the
-    brightness, so a soft key is darker and quieter than a hard one. Like
+    `voice` picks the timbre (see LEAD_VOICES). `note_len` is the total length of
+    the note in samples, or None while the key is still down on a sustained voice
+    (no release fade yet). Velocity scales the level (and, for the piano, the
+    brightness), so a soft key is darker and quieter than a hard one. Like
     render_event this is stateless — a note can straddle audio blocks and each
     block asks only for its own slice, computed from the note-local sample index.
     """
@@ -210,19 +230,47 @@ def render_lead(note: int, vel: int, n0: int, n1: int, note_len: int,
     # velocity 0..127 -> 0..1 on a curve, so the top of the range is not crushed
     v = (vel / 127.0) ** 1.5
     out = np.zeros(n, dtype=np.float64)
-    # harmonic amplitude and decay rate: higher partials fade faster, like a
-    # piano; playing hard also brings up the upper partials a touch
-    for k, (amp, decay) in enumerate(
-            ((1.00, 1.8), (0.50, 2.6), (0.28, 3.6), (0.16, 4.8), (0.09, 6.0)),
-            start=1):
-        out += amp * (1.0 + 0.3 * v * (k - 1)) \
-            * np.sin(2 * np.pi * f * k * t) * np.exp(-t * decay)
-    # fast attack, then the natural decay; a short fade at the very end so a note
-    # cut off by note-off or by the tail never clicks
+
+    if voice == "piano":
+        # harmonic amplitude and decay rate: higher partials fade faster, like a
+        # piano; playing hard also brings up the upper partials a touch
+        for k, (amp, decay) in enumerate(
+                ((1.00, 1.8), (0.50, 2.6), (0.28, 3.6), (0.16, 4.8),
+                 (0.09, 6.0)), start=1):
+            out += amp * (1.0 + 0.3 * v * (k - 1)) \
+                * np.sin(2 * np.pi * f * k * t) * np.exp(-t * decay)
+    elif voice in ("saw", "square"):
+        # band-limited: stop at the Nyquist frequency so high notes do not alias
+        k_max = max(1, min(40, int(sr / 2 / f)))
+        if voice == "saw":
+            for k in range(1, k_max + 1):
+                out += ((-1) ** (k + 1)) * np.sin(2 * np.pi * f * k * t) / k
+            out *= 2 / np.pi
+        else:                                    # square — odd harmonics only
+            for k in range(1, k_max + 1, 2):
+                out += np.sin(2 * np.pi * f * k * t) / k
+            out *= 4 / np.pi
+    elif voice == "ep":
+        # electric piano: a sustained fundamental plus a fast-decaying "tine"
+        # strike a fourth-plus-octave above it — the classic Rhodes bell
+        out += np.sin(2 * np.pi * f * t)
+        out += 0.15 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 2.5)
+        out += 0.40 * np.sin(2 * np.pi * 4.01 * f * t) * np.exp(-t * 8.0)
+    elif voice == "organ":
+        # drawbar organ: a steady stack of harmonics, no decay while held
+        for mult, amp in ((1.0, 0.50), (2.0, 0.35), (3.0, 0.20),
+                          (4.0, 0.15), (6.0, 0.08)):
+            out += amp * np.sin(2 * np.pi * f * mult * t)
+
+    # fast attack, then sustain (or the piano's natural decay); a short fade at
+    # the very end so a note cut off by note-off never clicks
     attack = np.clip(t / 0.004, 0.0, 1.0)
-    fade_n = max(1, int(sr * 0.02))
-    release = np.clip((note_len - idx) / fade_n, 0.0, 1.0)
-    return (out * attack * release * v * 0.20).astype(np.float32)
+    fade_n = max(1, int(sr * VOICE_RELEASE[voice]))
+    if note_len is None:
+        release = np.ones(n)          # key still down on a sustained voice
+    else:
+        release = np.clip((note_len - idx) / fade_n, 0.0, 1.0)
+    return (out * attack * release * v * VOICE_GAIN[voice]).astype(np.float32)
 
 
 @dataclass
@@ -352,6 +400,12 @@ class Engine:
         self.lead_pending: list = []      # ("on", note, vel) / ("off", note)
         self.lead_panic = False
         self.lead_level = args.lead if hasattr(args, "lead") else 1.0
+        # timbre of the lead voice; V cycles it at runtime, --lead-voice sets the
+        # starting one. Sustained voices ring while the key is held (see
+        # SUSTAINED_VOICES), piano-like voices decay and are culled after a tail.
+        self.lead_voice = getattr(args, "lead_voice", "piano")
+        if self.lead_voice not in LEAD_VOICES:
+            self.lead_voice = "piano"
         # --pad-record: LPD8 drum hits join the recorded path — the same two
         # destinations the lead voice gets (output + whatever track is
         # REC/OVERDUB) — instead of the monitor-only preview list. Off by
@@ -688,23 +742,28 @@ class Engine:
         block = np.zeros(frames, dtype=np.float32)
         if not self.lead:
             return block
-        tail = int(SR * LEAD_TAIL)
-        # a released note keeps ringing for one release fade past the key-up, so
-        # the fade render_lead draws at the end of note_len lands *after* the
-        # release point — a smooth piano release, not a cut. Must match the
-        # fade length render_lead uses (0.02 s).
-        rel = int(SR * 0.02)
+        # sustained voices ring while the key is held (note_len None = no release
+        # fade, no cull); piano-like voices keep a finite tail and are dropped
+        # once it has elapsed. The release fade length must match render_lead's.
+        sustain = self.lead_voice in SUSTAINED_VOICES
+        rel = int(SR * VOICE_RELEASE[self.lead_voice])
         for note in list(self.lead.keys()):
             start, vel, end = self.lead[note]
-            note_len = (end - start + rel) if end is not None else tail
+            if end is not None:
+                note_len = (end - start) + rel
+            elif sustain:
+                note_len = None            # key still down: ring until released
+            else:
+                note_len = int(SR * LEAD_TAIL)
             n0 = max(0, g0 - start)
-            n1 = min(note_len, g0 + frames - start)
+            n1 = (g0 + frames - start) if note_len is None \
+                else min(note_len, g0 + frames - start)
             if n0 >= n1:
                 # finished (or never started): drop the voice once it is done
-                if g0 - start >= note_len:
+                if note_len is not None and g0 - start >= note_len:
                     del self.lead[note]
                 continue
-            seg = render_lead(note, vel, n0, n1, note_len, SR)
+            seg = render_lead(note, vel, n0, n1, note_len, SR, self.lead_voice)
             if len(seg):
                 at = (start + n0) - g0
                 block[at:at + len(seg)] += seg
@@ -1078,6 +1137,12 @@ class Engine:
         self.show_beats = not self.show_beats
         self.note(f"beat view {'on' if self.show_beats else 'off'}")
 
+    def cycle_lead_voice(self):
+        """V: step the LPK25 lead voice to the next timbre (see LEAD_VOICES)."""
+        i = LEAD_VOICES.index(self.lead_voice)
+        self.lead_voice = LEAD_VOICES[(i + 1) % len(LEAD_VOICES)]
+        self.note(f"lead voice: {self.lead_voice}")
+
     def beat_row(self, tr: Track, width: int) -> str:
         """Draw a loop as a row of beats, one column per beat.
 
@@ -1269,7 +1334,7 @@ class MidiLink:
 HELP = """
   SPACE rec/play/overdub   R overdub   S stop   M mute   A mute all   U unmute
   1-9 track   C clear   X clear all   E export   N monitor   B beats   ? help
-  T tap tempo   K click   [ ] gain   , . output   Q quit
+  T tap tempo   K click   V lead voice   [ ] gain   , . output   Q quit
 
   TAB   LOOP / CHORDS / BASS / DRUMS editor   (shift-TAB back, ESC to LOOP)
   arrows move the step (up/down = a beat); the keys below write the note:
@@ -1280,8 +1345,9 @@ HELP = """
   grid on: loops are whole bars from a bar line; the first SPACE sets the
   downbeats. --no-grid for free lengths.
 
-  MIDI: LPK25 keys are a live lead voice (velocity-sensitive) and are written
-  into a track while it records. LPD8 pads 1-5 fire kick/snare/hat/open/clap,
+  MIDI: LPK25 keys are a live lead voice (velocity-sensitive; V cycles its
+  timbre — piano/saw/square/ep/organ) and are written into a track while it
+  records. LPD8 pads 1-5 fire kick/snare/hat/open/clap,
   pads 6-8 are rec/stop, overdub, mute-all. Pads are live-only fills unless
   --pad-record, which also writes them into the recording track. --no-midi to
   disable, --list-midi to see port names.
@@ -1491,6 +1557,7 @@ def render(eng: Engine, cols: int, rows: int, show_help: bool) -> str:
     push(f" mic {FG['cyan']}{meter(eng.in_peak)}{RESET} {db:+6.1f} dBFS"
          f"  gain {eng.input_gain:4.2f}x"
          f"  out {eng.output_level:4.2f}x"
+         f"  lead {FG['cyan']}{eng.lead_voice}{RESET}"
          f"  click {FG['yellow']}{('on ' if eng.metro_on else 'off')}{RESET} {eng.bpm:5.1f} BPM"
          f"  {grid}  midi {midi}")
     # a live mute-all is easy to forget about, so say so where it cannot be missed
@@ -1664,6 +1731,9 @@ def main():
                     help="chord/bass/drum instrument level")
     ap.add_argument("--lead", type=float, default=1.0,
                      help="live lead voice level (LPK25 keys)")
+    ap.add_argument("--lead-voice", choices=LEAD_VOICES, default="piano",
+                     help="timbre of the live lead voice (V cycles it at "
+                          "runtime): piano | saw | square | ep | organ")
     ap.add_argument("--pad-record", action="store_true",
                     help="LPD8 drum pads are written into the REC/OVERDUB track "
                          "too, not just heard live (default: live-only fills)")
@@ -1861,6 +1931,8 @@ def main():
                         eng.tap()
                     elif key in "bB":
                         eng.toggle_beat_view()
+                    elif key in "vV":
+                        eng.cycle_lead_voice()
                     elif key == "[":
                         eng.input_gain = max(0.0, eng.input_gain - 0.25)
                     elif key == "]":

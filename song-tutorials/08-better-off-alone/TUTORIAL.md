@@ -15,6 +15,9 @@ right hand on the riff, four-on-the-floor underneath, and the drop is your
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/08-better-off-alone.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/08-better-off-alone.txt](../keys/08-better-off-alone.txt)
+
 **LPK25 · right hand — the riff.** The common kalimba transcription (approximate):
 
 ```
@@ -41,8 +44,12 @@ Transport: **pad 6** rec/stop, **pad 7** overdub.
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 140 --click
+./looper --bpm 140 --click --lead-voice saw --pad-record
 ```
+
+> **Lead voice:** `saw` — the eurodance lead of the original. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. Bar ≈ 1.71 s.
 

@@ -14,6 +14,9 @@ most expressive work — lean into the downbeats.
 > **Reading notes:** letters = keys (`#` = black key to the right, `b` = black key
 > to the left; number = octave, C4 = middle C). The LPK25 spans C3–C5.
 
+> **Keys to press:** [picture of this song's keys](../keys/03-still-dre.png) — amber = right hand, blue = left hand. New to note names? Start with the [keyboard guide](../LPK25-KEYS.md).
+> Terminal-only? Plain-text map: [keys/03-still-dre.txt](../keys/03-still-dre.txt)
+
 **LPK25 · right hand — the riff.** Key: **E minor**. Two versions circulate
 (instrumentinsight); the first matches the record's whining piano:
 
@@ -39,8 +42,12 @@ open hat on the "and" of 4. Transport: **pad 6** rec/stop, **pad 7** overdub,
 
 ```sh
 cd ~/looper/laptop-looper
-./looper --bpm 93 --click
+./looper --bpm 93 --click --lead-voice ep --pad-record
 ```
+
+> **Lead voice:** `ep` — the Rhodes-ish electric piano of the Dr. Dre hook. Press `V` to cycle voices.
+>
+> **LPD8 beats:** `--pad-record` is on — your pad hits are saved into the track you're recording. Pick a track (`1`–`9`), press `SPACE`, play the beat on pads 1–5, press `SPACE` to loop it.
 
 Or **`T` ×4**, **`K`**. First `SPACE` = downbeat. At 93 BPM a bar ≈ 2.58 s.
 
