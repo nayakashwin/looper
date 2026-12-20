@@ -1,6 +1,8 @@
 # 12 — Blinding Lights — The Weeknd
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **1:56**
+> **Demo:** [blinding-lights-demo.mp4](blinding-lights-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** 80s-influenced synth-pop · **≈ BPM:** 171 (certain) · **Key:**
 > minor (*verify with `P`*; commonly transcribed around F♯/F minor) · **Feel:**
 > 4/4

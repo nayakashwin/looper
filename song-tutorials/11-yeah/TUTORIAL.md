@@ -1,6 +1,8 @@
 # 11 — Yeah! — Usher (feat. Lil Jon & Ludacris)
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **1:52**
+> **Demo:** [yeah-demo.mp4](yeah-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** crunk / hip-hop pop · **≈ BPM:** 105 · **Key:** *verify with `P`* ·
 > **Feel:** 4/4
 

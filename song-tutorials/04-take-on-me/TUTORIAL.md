@@ -1,6 +1,8 @@
 # 4 — Take On Me — a-ha
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:30**
+> **Demo:** [take-on-me-demo.mp4](take-on-me-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** 80s synth-pop · **≈ BPM:** 85 · **Key:** *verify with `P`* — the
 > synth riff is arpeggiated; find its root by ear · **Feel:** 4/4
 

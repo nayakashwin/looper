@@ -1,6 +1,8 @@
 # 1 — In Da Club — 50 Cent
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:00**
+> **Demo:** [in-da-club-demo.mp4](in-da-club-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** hip-hop / boom-bap · **≈ BPM:** 91 · **Key:** minor — commonly
 > transcribed as F♯ minor (*verify: cycle `P` until the stabs fit by ear*) · **Feel:** 4/4
 

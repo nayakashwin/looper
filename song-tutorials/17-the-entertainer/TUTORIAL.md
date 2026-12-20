@@ -1,6 +1,8 @@
 # 17 — The Entertainer — Scott Joplin
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **2:53**
+> **Demo:** [entertainer-demo.mp4](entertainer-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** ragtime piano · **≈ BPM:** 120 (moderate two-step) · **Key:** C
 > major (confident — it's the canonical rag) · **Feel:** 4/4, stride
 

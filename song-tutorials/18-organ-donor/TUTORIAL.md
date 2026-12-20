@@ -1,6 +1,8 @@
 # 18 — Organ Donor — DJ Shadow
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **3:03**
+> **Demo:** [organ-donor-demo.mp4](organ-donor-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** trip-hop / instrumental hip-hop · **≈ BPM:** 92 · **Key:** B♭-area
 > (the source — Moroder's "Tears" — is B♭ major; the hook feels minor-ish —
 > *verify with `P`*) · **Feel:** 4/4, laid-back

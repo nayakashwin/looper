@@ -1,6 +1,8 @@
 # 8 — Better Off Alone — Alice Deejay
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **1:02**
+> **Demo:** [better-off-alone-demo.mp4](better-off-alone-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** Eurodance / trance-pop · **≈ BPM:** 140 · **Key:** *verify with `P`*
 > (minor, euphoric) · **Feel:** 4/4, four-on-the-floor
 

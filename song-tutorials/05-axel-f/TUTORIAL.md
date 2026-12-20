@@ -1,6 +1,8 @@
 # 5 — Axel F — Crazy Frog (Harold Faltermeyer)
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:38**
+> **Demo:** [axel-f-demo.mp4](axel-f-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** 80s synth-funk / novelty Eurodance · **≈ BPM:** 126 · **Key:**
 > *verify with `P`* · **Feel:** 4/4
 

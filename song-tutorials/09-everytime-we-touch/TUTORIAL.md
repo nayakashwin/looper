@@ -1,6 +1,8 @@
 # 9 — Every Time We Touch — Cascada
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **1:23**
+> **Demo:** [everytime-we-touch-demo.mp4](everytime-we-touch-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** Eurodance / hands-up · **≈ BPM:** 142 · **Key:** *verify with `P`* ·
 > **Feel:** 4/4, four-on-the-floor
 

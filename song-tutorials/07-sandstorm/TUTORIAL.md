@@ -1,6 +1,8 @@
 # 7 — Sandstorm — Darude
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:54**
+> **Demo:** [sandstorm-demo.mp4](sandstorm-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** trance · **BPM:** 136 (one of the few certain ones) · **Key:** E
 > minor (Hooktheory/HDpiano — confident) · **Feel:** 4/4, four-on-the-floor
 

@@ -1,6 +1,8 @@
 # 6 — Jump — Van Halen
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **0:47**
+> **Demo:** [jump-demo.mp4](jump-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** 80s arena rock / synth-rock · **≈ BPM:** 112 · **Key:** C major
 > (MusicRadar's riff roundup; some transcriptions say C minor — *verify with `P`*) · **Feel:** 4/4
 

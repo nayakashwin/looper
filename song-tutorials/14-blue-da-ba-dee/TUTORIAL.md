@@ -1,6 +1,8 @@
 # 14 — Blue (Da Ba Dee) — Eiffel 65
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **2:19**
+> **Demo:** [blue-da-ba-dee-demo.mp4](blue-da-ba-dee-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** Eurodance / bubblegum dance · **≈ BPM:** 99 · **Key:** *verify with
 > `P`* · **Feel:** 4/4
 

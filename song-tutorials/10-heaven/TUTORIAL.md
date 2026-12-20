@@ -1,6 +1,8 @@
 # 10 — Heaven — DJ Sammy
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **1:37**
+> **Demo:** [heaven-demo.mp4](heaven-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** Eurodance / trance-pop vocal · **≈ BPM:** 138 · **Key:** *verify
 > with `P`* · **Feel:** 4/4, four-on-the-floor
 

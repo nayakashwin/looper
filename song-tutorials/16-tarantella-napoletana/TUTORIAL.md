@@ -1,6 +1,8 @@
 # 16 — Tarantella Napoletana (traditional)
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **2:47**
+> **Demo:** [tarantella-demo.mp4](tarantella-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** Neapolitan folk / tarantism · **≈ BPM:** 140–160 (performance-
 > dependent) · **Key:** diatonic — pick what fits your hands (D or G are common
 > for piano/accordion versions) · **Feel:** 6/8 (played over the looper's 4/4

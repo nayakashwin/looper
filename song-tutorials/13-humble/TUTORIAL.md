@@ -1,6 +1,8 @@
 # 13 — HUMBLE. — Kendrick Lamar
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **2:06**
+> **Demo:** [humble-demo.mp4](humble-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** trap · **≈ BPM:** 150 (half-time feel = 75) · **Key:** minor
 > (*verify with `P`*) · **Feel:** 4/4, half-time
 

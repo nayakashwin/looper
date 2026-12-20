@@ -1,6 +1,8 @@
 # 15 — Cyran's Original ("Piano guy's new song")
 
 > **Video:** [Best Reactions] Cyran Playing Every Hit Song on Piano @ **2:28**
+> **Demo:** [cyran-original-demo.mp4](cyran-original-demo.mp4) — animated walkthrough:
+> LPK25 keys, LPD8 pads and the looper transport, all in sync with the part.
 > **Genre:** whatever you want · **BPM:** your pick · **Key:** your pick ·
 > **Feel:** your pick
 

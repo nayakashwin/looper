@@ -37,26 +37,26 @@ rerun it to update.
 
 ## The set, in video order
 
-| # | Folder | Time | Song | Artist | ≈ BPM |
-|---|--------|------|------|--------|-------|
-| 1 | [`01-in-da-club`](01-in-da-club/TUTORIAL.md) | 0:00 | In Da Club | 50 Cent | 91 |
-| 2 | [`02-the-real-slim-shady`](02-the-real-slim-shady/TUTORIAL.md) | 0:10 | The Real Slim Shady | Eminem | 104 |
-| 3 | [`03-still-dre`](03-still-dre/TUTORIAL.md) | 0:18 | Still D.R.E. | Dr. Dre | 93 |
-| 4 | [`04-take-on-me`](04-take-on-me/TUTORIAL.md) | 0:30 | Take On Me | a-ha | 85 |
-| 5 | [`05-axel-f`](05-axel-f/TUTORIAL.md) | 0:38 | Axel F | Crazy Frog *(Faltermeyer)* | 126 |
-| 6 | [`06-jump`](06-jump/TUTORIAL.md) | 0:47 | Jump | Van Halen | 112 |
-| 7 | [`07-sandstorm`](07-sandstorm/TUTORIAL.md) | 0:54 | Sandstorm | Darude | 136 |
-| 8 | [`08-better-off-alone`](08-better-off-alone/TUTORIAL.md) | 1:02 | Better Off Alone | Alice Deejay | 140 |
-| 9 | [`09-everytime-we-touch`](09-everytime-we-touch/TUTORIAL.md) | 1:23 | Every Time We Touch | Cascada | 142 |
-| 10 | [`10-heaven`](10-heaven/TUTORIAL.md) | 1:37 | Heaven | DJ Sammy | 138 |
-| 11 | [`11-yeah`](11-yeah/TUTORIAL.md) | 1:52 | Yeah! | Usher | 105 |
-| 12 | [`12-blinding-lights`](12-blinding-lights/TUTORIAL.md) | 1:56 | Blinding Lights | The Weeknd | 171 |
-| 13 | [`13-humble`](13-humble/TUTORIAL.md) | 2:06 | HUMBLE. | Kendrick Lamar | 150 |
-| 14 | [`14-blue-da-ba-dee`](14-blue-da-ba-dee/TUTORIAL.md) | 2:19 | Blue (Da Ba Dee) | Eiffel 65 | 99 |
-| 15 | [`15-cyran-original`](15-cyran-original/TUTORIAL.md) | 2:28 | *(Cyran's unreleased original)* | — | your pick |
-| 16 | [`16-tarantella-napoletana`](16-tarantella-napoletana/TUTORIAL.md) | 2:47 | Tarantella Napoletana | traditional | 140–160 |
-| 17 | [`17-the-entertainer`](17-the-entertainer/TUTORIAL.md) | 2:53 | The Entertainer | Scott Joplin | 120 |
-| 18 | [`18-organ-donor`](18-organ-donor/TUTORIAL.md) | 3:03 | Organ Donor | DJ Shadow | 92 |
+| # | Folder | Time | Song | Artist | ≈ BPM | Demo |
+|---|--------|------|------|--------|-------|------|
+| 1 | [`01-in-da-club`](01-in-da-club/TUTORIAL.md) | 0:00 | In Da Club | 50 Cent | 91 | [▶ demo](01-in-da-club/in-da-club-demo.mp4) |
+| 2 | [`02-the-real-slim-shady`](02-the-real-slim-shady/TUTORIAL.md) | 0:10 | The Real Slim Shady | Eminem | 104 | [▶ demo](02-the-real-slim-shady/slim-shady-demo.mp4) |
+| 3 | [`03-still-dre`](03-still-dre/TUTORIAL.md) | 0:18 | Still D.R.E. | Dr. Dre | 93 | [▶ demo](03-still-dre/still-dre-demo.mp4) |
+| 4 | [`04-take-on-me`](04-take-on-me/TUTORIAL.md) | 0:30 | Take On Me | a-ha | 85 | [▶ demo](04-take-on-me/take-on-me-demo.mp4) |
+| 5 | [`05-axel-f`](05-axel-f/TUTORIAL.md) | 0:38 | Axel F | Crazy Frog *(Faltermeyer)* | 126 | [▶ demo](05-axel-f/axel-f-demo.mp4) |
+| 6 | [`06-jump`](06-jump/TUTORIAL.md) | 0:47 | Jump | Van Halen | 112 | [▶ demo](06-jump/jump-demo.mp4) |
+| 7 | [`07-sandstorm`](07-sandstorm/TUTORIAL.md) | 0:54 | Sandstorm | Darude | 136 | [▶ demo](07-sandstorm/sandstorm-demo.mp4) |
+| 8 | [`08-better-off-alone`](08-better-off-alone/TUTORIAL.md) | 1:02 | Better Off Alone | Alice Deejay | 140 | [▶ demo](08-better-off-alone/better-off-alone-demo.mp4) |
+| 9 | [`09-everytime-we-touch`](09-everytime-we-touch/TUTORIAL.md) | 1:23 | Every Time We Touch | Cascada | 142 | [▶ demo](09-everytime-we-touch/everytime-we-touch-demo.mp4) |
+| 10 | [`10-heaven`](10-heaven/TUTORIAL.md) | 1:37 | Heaven | DJ Sammy | 138 | [▶ demo](10-heaven/heaven-demo.mp4) |
+| 11 | [`11-yeah`](11-yeah/TUTORIAL.md) | 1:52 | Yeah! | Usher | 105 | [▶ demo](11-yeah/yeah-demo.mp4) |
+| 12 | [`12-blinding-lights`](12-blinding-lights/TUTORIAL.md) | 1:56 | Blinding Lights | The Weeknd | 171 | [▶ demo](12-blinding-lights/blinding-lights-demo.mp4) |
+| 13 | [`13-humble`](13-humble/TUTORIAL.md) | 2:06 | HUMBLE. | Kendrick Lamar | 150 | [▶ demo](13-humble/humble-demo.mp4) |
+| 14 | [`14-blue-da-ba-dee`](14-blue-da-ba-dee/TUTORIAL.md) | 2:19 | Blue (Da Ba Dee) | Eiffel 65 | 99 | [▶ demo](14-blue-da-ba-dee/blue-da-ba-dee-demo.mp4) |
+| 15 | [`15-cyran-original`](15-cyran-original/TUTORIAL.md) | 2:28 | *(Cyran's unreleased original)* | — | your pick | [▶ demo](15-cyran-original/cyran-original-demo.mp4) |
+| 16 | [`16-tarantella-napoletana`](16-tarantella-napoletana/TUTORIAL.md) | 2:47 | Tarantella Napoletana | traditional | 140–160 | [▶ demo](16-tarantella-napoletana/tarantella-demo.mp4) |
+| 17 | [`17-the-entertainer`](17-the-entertainer/TUTORIAL.md) | 2:53 | The Entertainer | Scott Joplin | 120 | [▶ demo](17-the-entertainer/entertainer-demo.mp4) |
+| 18 | [`18-organ-donor`](18-organ-donor/TUTORIAL.md) | 3:03 | Organ Donor | DJ Shadow | 92 | [▶ demo](18-organ-donor/organ-donor-demo.mp4) |
 
 Tracklist source: the community song list posted in the video's comments
 (@shae7210, 138 likes), cross-checked against independent comment IDs and the
