@@ -101,6 +101,13 @@ Cyran's original (#15): start on `piano` or `saw` and let the song decide.
   into the take** you're recording: pick a track, `SPACE`, play the beat on
   pads 1–5, `SPACE` to loop it (status line shows `midi key+pad+rec`). Without
   the flag, pads are live-only fills.
+- **Open an editor and the controller plays it.** <kbd>TAB</kbd> opens the
+  CHORDS / BASS / DRUMS step editors, and while one is open the controller that
+  belongs to it plays *that instrument*: LPK25 keys fill CHORDS/BASS at the
+  cursor (play the chord root you want), LPD8 pads 1–5 fill DRUMS. With no track
+  armed the note is written to the editor; with a track in `REC`/`OVERDUB` the
+  same note is recorded into the take instead. The songs below only use LOOP
+  mode, so this is optional — but it's there when you want to program a backing.
 - **Plug both controllers in before launching** the looper, each on **its own USB
   port** (shared hub ports silently drop devices). Status line must show
   **`midi key+pad`** in green; otherwise `./looper --list-midi` and replug.

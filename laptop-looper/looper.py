@@ -73,8 +73,33 @@ NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 # knowing any music theory beyond "1 is home".
 MAJOR_TRIADS = [(0, "maj"), (2, "min"), (4, "min"), (5, "maj"),
                 (7, "maj"), (9, "min"), (11, "dim")]
+# The same seven scale degrees as semitones above the key root, so a note played
+# on the LPK25 can be matched to the diatonic chord whose root it is (see
+# chord_degree_for_note). Identical to the first element of each MAJOR_TRIADS
+# entry, kept separate so the mapping reads as a scale, not a triad list.
+MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11]
 QUALITY_INTERVALS = {"maj": (0, 4, 7), "min": (0, 3, 7), "dim": (0, 3, 6)}
 QUALITY_SUFFIX = {"maj": "", "min": "m", "dim": "°"}
+
+
+def chord_degree_for_note(pc: int, key_root: int) -> int:
+    """Which diatonic degree of the key a pitch class belongs to.
+
+    A note that is a scale degree maps straight to that degree's chord. A
+    chromatic note falls to the nearest degree — ties resolve to the lower one —
+    so a key played outside the key still lands somewhere sensible instead of
+    being rejected. This is what lets the LPK25 fill the CHORDS editor: play the
+    root you want and get that degree's triad.
+    """
+    rel = (pc - key_root) % 12
+    if rel in MAJOR_SCALE:
+        return MAJOR_SCALE.index(rel)
+    best, best_d = 0, 12
+    for deg, itv in enumerate(MAJOR_SCALE):
+        d = min(abs(rel - itv), 12 - abs(rel - itv))
+        if d < best_d:
+            best, best_d = deg, d
+    return best
 
 DRUM_VOICES = ["kick", "snare", "hat", "openhat", "clap"]
 DRUM_GLYPH = ["K", "S", "h", "o", "c"]
@@ -112,6 +137,10 @@ PAD_DRUM_LEN = {0: 0.45, 1: 0.35, 2: 0.12, 3: 0.60, 4: 0.35}
 # a held lead note is allowed to ring this long before it is dropped; the decay
 # envelope has faded it to inaudibility well before then
 LEAD_TAIL = 3.0
+# a held chord/bass voice from a controller gets this long a tail after key-up,
+# so the release is a fade rather than a gate closing mid-waveform. The instrument
+# decay envelope has done most of the fading by then; this just de-clicks the end.
+INST_RELEASE = 0.05
 
 
 def midi_freq(m: float) -> float:
@@ -406,6 +435,19 @@ class Engine:
         self.lead_voice = getattr(args, "lead_voice", "piano")
         if self.lead_voice not in LEAD_VOICES:
             self.lead_voice = "piano"
+        # -- midi instruments (LPK25 fills CHORDS/BASS, LPD8 fills DRUMS) --
+        # When an editor is open the controller plays the instrument it opens: a
+        # key becomes a held chord/bass voice in that instrument's own timbre, a
+        # pad a drum one-shot. Those voices live in the recorded path (rec_src),
+        # so they are always heard live and written into whatever track is
+        # REC/OVERDUB. The pattern is the *other* destination: with no track
+        # armed the same note is also written at the cursor, so a note is never
+        # captured twice (once by the pattern, once by the loop).
+        # note -> [kind, event, start frame, velocity, end frame or None]; the
+        # queue and the drain mirror the lead voice exactly (see _render_lead).
+        self.inst_voices: dict = {}
+        self.inst_pending: list = []       # ("on", note, kind, event, vel) / ("off", note)
+        self.inst_panic = False
         # --pad-record: LPD8 drum hits join the recorded path — the same two
         # destinations the lead voice gets (output + whatever track is
         # REC/OVERDUB) — instead of the monitor-only preview list. Off by
@@ -499,12 +541,14 @@ class Engine:
         eng.in_rms = float(np.sqrt(np.mean(np.square(indata)))) if frames else 0.0
 
         g0 = eng.grid
-        # Render the live lead voice and any recorded LPD8 hits (--pad-record)
-        # once per block. The samples go to the output and, while a track is
-        # REC/OVERDUB, into its buffer as well — the keyboard and the pads are
-        # recordable, not just monitorable.
+        # Render the live lead voice, any recorded LPD8 hits (--pad-record) and
+        # any held chord/bass voices from a controller once per block. The samples
+        # go to the output and, while a track is REC/OVERDUB, into its buffer as
+        # well — the keyboard, the pads and the instruments are recordable, not
+        # just monitorable.
         lead = eng._render_lead(g0, frames)
-        rec_src = lead + eng._render_pad_hits(g0, frames)
+        rec_src = (lead + eng._render_pad_hits(g0, frames)
+                   + eng._render_inst_voices(g0, frames))
 
         for tr in eng.tracks:
             st = tr.state
@@ -771,6 +815,68 @@ class Engine:
         # written into a take matches what is heard while it is played
         return (block * self.lead_level).astype(np.float32)
 
+    def _render_inst_voices(self, g0: int, frames: int) -> np.ndarray:
+        """Render held chord/bass voices from a controller into this block.
+
+        The recorded-path twin of the lead voices: the MIDI thread queues note
+        on/off events, this drains them in arrival order and renders each
+        sounding voice's slice with the instrument's own timbre (render_event),
+        so a chord played on the LPK25 sounds like the CHORDS editor, not like
+        the lead voice. The block joins rec_src — heard live and written into
+        whatever track is REC/OVERDUB — exactly like the lead and the pad hits.
+        """
+        # Drain the queue the same way _render_lead does: a fast tap ends the
+        # new voice, an off-then-on retrigger ends the old before the new starts.
+        pending = self.inst_pending
+        self.inst_pending = []
+        for ev in pending:
+            if ev[0] == "on":
+                _, note, kind, event, vel = ev
+                self.inst_voices[note] = [kind, event, g0, vel, None]
+            else:
+                v = self.inst_voices.get(ev[1])
+                if v is not None and v[4] is None:
+                    v[4] = g0
+        if self.inst_panic:
+            for v in self.inst_voices.values():
+                if v[4] is None:
+                    v[4] = g0
+            self.inst_panic = False
+
+        block = np.zeros(frames, dtype=np.float32)
+        if not self.inst_voices:
+            return block
+        rel = int(SR * INST_RELEASE)
+        for note in list(self.inst_voices.keys()):
+            kind, event, start, vel, end = self.inst_voices[note]
+            if end is not None:
+                note_len = (end - start) + rel
+            else:
+                note_len = None            # key still down: ring until released
+            n0 = max(0, g0 - start)
+            n1 = (g0 + frames - start) if note_len is None \
+                else min(note_len, g0 + frames - start)
+            if n0 >= n1:
+                # finished (or never started): drop the voice once it is done
+                if note_len is not None and g0 - start >= note_len:
+                    del self.inst_voices[note]
+                continue
+            # render_event wants a finite note_len; while the key is down use one
+            # far beyond any block so its release fade never engages early — the
+            # instrument's own decay envelope is what shapes a held note
+            nl = note_len if note_len is not None else (g0 + frames - start) + SR
+            # a gentle velocity curve keeps a soft key audible while still letting
+            # a hard key speak; the pattern itself is velocity-free, so this only
+            # affects the live voice
+            v = 0.4 + 0.6 * (vel / 127.0)
+            seg = render_event(kind, event, n0, n1, nl, SR)
+            if len(seg):
+                at = (start + n0) - g0
+                block[at:at + len(seg)] += seg * v
+        # inst_master scales the voice for both monitoring and recording, so what
+        # gets written into a take matches what is heard while it is played
+        return (block * self.inst_master).astype(np.float32)
+
     def cur_instrument(self) -> Instrument | None:
         return {"CHORDS": self.chords, "BASS": self.bass,
                 "DRUMS": self.drums}.get(self.mode)
@@ -893,9 +999,12 @@ class Engine:
         self.note(f"{inst.name} cleared")
 
     # ---------------- midi entry points ----------------
-    # Called from the rtmidi reader thread (see MidiLink). The lead methods only
-    # append to the arrival-ordered queue, which the audio callback drains — no
-    # lock. The pad methods call the same locked transport commands the hotkeys do.
+    # Called from the rtmidi reader thread (see MidiLink). The lead and instrument
+    # methods only append to arrival-ordered queues, which the audio callback
+    # drains — no lock. The pad methods call the same locked transport commands the
+    # hotkeys do. The midi_* methods below are the routing layer: they decide
+    # whether a message fills the open editor, joins the recorded path, or plays
+    # the lead voice, so MidiLink stays a thin port-role dispatcher.
 
     def lead_on(self, note: int, vel: int):
         self.lead_pending.append(("on", int(note), int(vel)))
@@ -904,8 +1013,80 @@ class Engine:
         self.lead_pending.append(("off", int(note)))
 
     def lead_panic_on(self):
-        """All-sounds-off (CC 123): end every ringing lead voice at once."""
+        """All-sounds-off (CC 123): end every ringing voice at once."""
         self.lead_panic = True
+        self.inst_panic = True
+
+    def any_armed(self) -> bool:
+        """Whether any track is currently writing (REC or OVERDUB).
+
+        Read without the lock on purpose: it is a single attribute read per track
+        (atomic under the GIL) and a momentarily stale answer only misroutes one
+        note, which is harmless. Taking the lock here would stall the MIDI thread
+        against the audio callback for no real gain.
+        """
+        return any(tr.state in (REC, OVERDUB) for tr in self.tracks)
+
+    def midi_key_on(self, note: int, vel: int):
+        """An LPK25 key press: fill the open editor, or play the lead voice.
+
+        With the CHORDS or BASS editor open the key plays that instrument: the
+        note becomes a held voice in the instrument's timbre (always audible, and
+        written into a take when one is armed), and with no track armed it is also
+        written at the cursor so the editor fills from the keyboard. In any other
+        mode the key is the lead voice, as before.
+        """
+        if self.mode in ("CHORDS", "BASS"):
+            pc = note % 12
+            if self.mode == "CHORDS":
+                degree = chord_degree_for_note(pc, self.key_root)
+                interval, quality = MAJOR_TRIADS[degree % 7]
+                event = (60 + self.key_root + interval, quality, False)
+                kind = "chords"
+            else:
+                semitone = (pc - self.key_root) % 12
+                event = 36 + self.key_root + semitone
+                kind = "bass"
+            # the live voice: always audible, recorded when a track is armed
+            self.inst_pending.append(("on", int(note), kind, event, int(vel)))
+            # the capture: the pattern when no track is armed, so a note is never
+            # written to both the editor and the loop
+            if not self.any_armed():
+                if kind == "chords":
+                    self.place_chord(degree)
+                else:
+                    self.place_bass(semitone)
+        else:
+            self.lead_on(note, vel)
+
+    def midi_key_off(self, note: int):
+        """An LPK25 key release: end whichever voice the press started.
+
+        Both queues are offered the release and the one holding the note takes
+        it; the other is a no-op. That keeps a note correct even if the mode or
+        the armed state changed between press and release.
+        """
+        self.lead_off(note)
+        self.inst_pending.append(("off", int(note)))
+
+    def midi_pad_drum(self, voice: int):
+        """An LPD8 drum pad: fill the DRUMS editor, or fire a one-shot fill.
+
+        With the DRUMS editor open the pad toggles that voice at the cursor and
+        rings a one-shot in the recorded path — heard live, and written into a
+        take when one is armed. In any other mode the pad is the live one-shot
+        fill it always was (pad_drum, honouring --pad-record).
+        """
+        if self.mode == "DRUMS":
+            dur = int(SR * PAD_DRUM_LEN[voice])
+            with self.transport_lock:
+                # the one-shot joins the recorded path: always audible, recorded
+                # when a track is armed (pad_hits is what _render_pad_hits reads)
+                self.pad_hits.append((voice, self.grid, dur))
+            if not self.any_armed():
+                self.place_drum(voice)
+        else:
+            self.pad_drum(voice)
 
     def pad_drum(self, voice: int):
         """Fire a drum one-shot off the clock, like an editor audition."""
@@ -1314,17 +1495,17 @@ class MidiLink:
                 return
             kind, what = entry
             if kind == "drum":
-                self.eng.pad_drum(what)
+                self.eng.midi_pad_drum(what)
             else:
                 self.eng.pad_transport(what)
         else:
-            self.eng.lead_on(note, vel)
+            self.eng.midi_key_on(note, vel)
 
     def _note_off(self, note: int, role: str):
         # pads are one-shots and transport edge-triggers, so they have no sustain
         if role == "pad":
             return
-        self.eng.lead_off(note)
+        self.eng.midi_key_off(note)
 
 
 # --------------------------------------------------------------------------
@@ -1337,7 +1518,8 @@ HELP = """
   T tap tempo   K click   V lead voice   [ ] gain   , . output   Q quit
 
   TAB   LOOP / CHORDS / BASS / DRUMS editor   (shift-TAB back, ESC to LOOP)
-  arrows move the step (up/down = a beat); the keys below write the note:
+  arrows move the step (up/down = a beat); the keys below write the note —
+  or play it from the LPK25 / LPD8 while an editor is open (see MIDI below):
    CHORDS  1-7 triads in the key, 8-9 sevenths    BASS  a w s e d f t g y h u j
    DRUMS   k kick  s snare  h hat  o open hat  c clap
   Z clear step   X clear instrument   P key root   SPACE audition
@@ -1345,12 +1527,14 @@ HELP = """
   grid on: loops are whole bars from a bar line; the first SPACE sets the
   downbeats. --no-grid for free lengths.
 
-  MIDI: LPK25 keys are a live lead voice (velocity-sensitive; V cycles its
-  timbre — piano/saw/square/ep/organ) and are written into a track while it
-  records. LPD8 pads 1-5 fire kick/snare/hat/open/clap,
-  pads 6-8 are rec/stop, overdub, mute-all. Pads are live-only fills unless
-  --pad-record, which also writes them into the recording track. --no-midi to
-  disable, --list-midi to see port names.
+  MIDI: LOOP mode — LPK25 keys are a live lead voice (velocity-sensitive; V
+  cycles its timbre — piano/saw/square/ep/organ), LPD8 pads 1-5 fire
+  kick/snare/hat/open/clap, pads 6-8 are rec/stop, overdub, mute-all.
+  Open an editor and the controller plays it: LPK25 keys fill CHORDS/BASS at
+  the cursor (play the chord root you want), LPD8 pads 1-5 fill DRUMS. With a
+  track armed the same notes record into the take instead of the pattern.
+  --pad-record also writes LOOP-mode pad fills into the recording track.
+  --no-midi to disable, --list-midi to see port names.
 """
 
 
@@ -1581,9 +1765,9 @@ def render(eng: Engine, cols: int, rows: int, show_help: bool) -> str:
                  f"   B beats   TAB chords/bass/drums   ? help   Q quit{RESET}")
         else:
             hint = {
-                "CHORDS": "1-7 triads   8-9 sevenths",
-                "BASS": "a w s e d f t g y h u j = C..B",
-                "DRUMS": "k kick  s snare  h hat  o open  c clap",
+                "CHORDS": "1-7 triads   8-9 sevenths   or play LPK25",
+                "BASS": "a w s e d f t g y h u j = C..B   or play LPK25",
+                "DRUMS": "k kick  s snare  h hat  o open  c clap   or hit LPD8",
             }[eng.mode]
             push(f"\n {FG['gray']}{hint}   Z clear step   X clear all"
                  f"   P key   arrows move   SPACE audition   ESC loop   ? help{RESET}")
@@ -1840,7 +2024,8 @@ def main():
                          if args.pad_record and
                          eng.midi_label in ("pad", "key+pad")
                          else "LPD8 pads fire")
-            midi_note = f"MIDI: {eng.midi_label} — LPK25 plays lead, {pads_word}"
+            midi_note = (f"MIDI: {eng.midi_label} — LPK25 plays lead, {pads_word}"
+                         "; open an editor to play it")
 
     fd = sys.stdin.fileno()
     old_term = termios.tcgetattr(fd)

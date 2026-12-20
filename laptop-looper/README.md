@@ -259,6 +259,26 @@ land in the loop the same way the keyboard does — start the looper with
 `--pad-record`. The status line then shows `midi key+pad+rec`, and `--inst`
 scales what you hear and what gets recorded identically.
 
+**Open an editor and the controller plays it.** <kbd>TAB</kbd> opens the CHORDS,
+BASS and DRUMS step editors, and while one is open the controller that belongs
+to it plays *that instrument* instead of its LOOP-mode role:
+
+- **CHORDS / BASS ← LPK25.** A key writes the note at the cursor and steps
+  forward, so a run of keys is a run of steps. In CHORDS the pitch you play is
+  matched to the diatonic triad of the current key — play the chord root you
+  want and get that degree's chord (a note outside the key falls to the nearest
+  degree). In BASS the pitch class lands on the editor's chromatic octave. A
+  held key rings the instrument's own timbre, not the lead voice.
+- **DRUMS ← LPD8.** Pads 1–5 toggle kick/snare/hat/open/clap at the cursor.
+
+Whatever you write sounds immediately. The important part is where it *goes*:
+with no track armed the note fills the **pattern** (the editor), and with a
+track in `REC`/`OVERDUB` the same note is recorded into the **take** instead —
+so you can build a part in the editor, then arm a loop and lay a live bass line
+or drum fill over it. A note is never captured twice (once by the pattern, once
+by the loop). The other controller, and pads 6–8, keep their LOOP-mode roles
+even while an editor is open.
+
 **Ports are matched by name.** The looper looks for a port whose name contains
 `lpk25` for the keyboard and `lpd8` for the pads (case-insensitive); if one port
 matches both roles the keyboard wins, so a pad hit can't be mistaken for a lead
@@ -409,7 +429,7 @@ loop has to fit in the buffer — `--max-loop 5 --bpm 20` would want a 15 s loop
 ## Tests
 
 ```sh
-.venv/bin/python test_engine.py   # 119 checks, ~3 s, no audio device needed
+.venv/bin/python test_engine.py   # 137 checks, ~3 s, no audio device needed
 .venv/bin/python test_live.py     # 60 checks, ~2 min, needs the mic and speakers
 ```
 
@@ -468,6 +488,16 @@ note number (a key in the pad's range is still a lead voice), a note-on with
 zero velocity is a release, all-sounds-off raises the panic flag, a mapped pad
 note fires, an unmapped one is reported once and never played, and a pad
 note-off is ignored.
+
+The MIDI-instrument section covers the editor-capture path: `chord_degree_for_note`
+maps a diatonic note to its own degree, follows the key root, and sends a
+chromatic note to the nearest degree; an LPK25 key fills the CHORDS/BASS editor
+at the cursor and steps forward (and the filled chord is audible); an LPD8 pad
+fills the DRUMS editor and toggles a voice off on a second hit; LOOP mode is
+untouched (a key is still the lead voice, a pad the one-shot fill); and with a
+track armed the same notes record into the take *instead of* the pattern — a
+chord and a drum hit each land in the buffer while the editor stays empty — and
+a held chord voice ends on key-up and on all-sounds-off.
 
 One section draws the screen at several terminal heights and insists the frame
 never comes out taller than the terminal, help open or not — a frame that

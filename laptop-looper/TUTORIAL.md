@@ -130,7 +130,9 @@ and alive). You can mix both.
 The LPD8 pads fire drums **live only by default** — they are your performance
 instrument (§5), not a way to print a groove. (Start the looper with
 `--pad-record` if you want pad hits written into a take too — see §5.) A groove
-that loops comes from the editor:
+that loops comes from the editor — and with the editor open, the **LPD8 pads
+write it for you**: pads 1–5 toggle kick/snare/hat/open/clap at the cursor, so
+you can tap a groove in on the pads instead of the computer keys:
 
 1. <kbd>TAB</kbd> three times → **DRUMS** (or shift-<kbd>TAB</kbd> back to it).
 2. Arrow keys move the cursor: left/right a 16th step, up/down a beat. The
@@ -140,7 +142,8 @@ that loops comes from the editor:
    <kbd>k</kbd> kick · <kbd>s</kbd> snare · <kbd>h</kbd> closed hat ·
    <kbd>o</kbd> open hat · <kbd>c</kbd> clap. Voices are toggles: to remove
    one, step back to it (left arrow) and press the key again; <kbd>Z</kbd>
-   clears the whole step.
+   clears the whole step. **Or hit the matching LPD8 pad** — pad 1 = kick,
+   2 = snare, 3 = hat, 4 = open hat, 5 = clap — same toggle, same step-forward.
 4. <kbd>SPACE</kbd> in the editor *auditions* the cursor step — hear it before
    you commit.
 
@@ -172,7 +175,10 @@ first drum note pins the grid and nothing shifts later.
 **The programmed way:** <kbd>TAB</kbd> twice → **BASS**. The keys
 `a w s e d f t g y h u j` are one chromatic octave, C to B, relative to the
 key root (<kbd>P</kbd>). Notes ring until the next note — press one per beat
-for a walking bass, or hold roots for a pad-style bottom end.
+for a walking bass, or hold roots for a pad-style bottom end. **Or play it on
+the LPK25:** with the BASS editor open, a key writes the note you play at the
+cursor (matched to the editor's chromatic octave by pitch class) and steps
+forward — a run of keys is a run of steps, in the bass's own timbre.
 
 ### 3c. Chords — CHORDS editor (or LPK25)
 
@@ -188,7 +194,11 @@ The CHORDS editor is the fastest way to get a progression under a hook:
    beats. The classic four-chord loop everyone knows is **I – V – vi – IV**
    (<kbd>1</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>4</kbd>), one per bar.
 
-Chords hold until the next chord — no blips. Or record them by hand from the
+Chords hold until the next chord — no blips. **Or play the progression on the
+LPK25:** with the CHORDS editor open, a key writes the diatonic chord whose
+*root* you played — play a C and get the I chord, an F and get the IV — matched
+to the current key, at the cursor, one step per key. A note outside the key
+falls to the nearest degree, so you can't miss. Or record them by hand from the
 LPK25 into track 3 exactly like the bass (§3b), two hands if you can.
 
 ---
@@ -256,6 +266,10 @@ Fills go *over* the looping groove: a hat pattern in the bar before the
 chorus, a kick build into the drop, an open hat on the last beat of a section.
 Because pads fire off the clock and the groove is grid-locked, your fills land
 where you aim them.
+
+(With the **DRUMS editor** open the pads change role: pads 1–5 toggle the kit
+voices at the cursor instead of firing one-shots, so you can tap a groove in on
+the pads — §3a. Pads 6–8 stay transport everywhere.)
 
 **Recording the pads instead.** By default pads 1–5 are monitor-only — heard
 instantly, never written. If you want them to *record* — layer a pad-driven
@@ -408,11 +422,17 @@ CHORDS  1-7 triads (I ii iii IV V vi vii°)  8-9 sevenths   P key
 BASS    a w s e d f t g y h u j  = C..B
 DRUMS   k kick  s snare  h hat  o open hat  c clap
 editors: arrows move, Z clear step, X clear instrument, SPACE audition
+         with an editor open the controller plays it (see LPD8/LPK25 below)
 
-LPD8    1-5 kick/snare/hat/open/clap (live; --pad-record to record)
-        6 rec/stop   7 overdub   8 mute-all
-LPK25   live lead voice, velocity-sensitive, records into REC/OVERDUB;
+LPD8    LOOP mode: 1-5 kick/snare/hat/open/clap (live; --pad-record to record)
+        DRUMS editor: 1-5 toggle the kit at the cursor (fill the pattern, or
+        record into a REC/OVERDUB take)
+        6 rec/stop   7 overdub   8 mute-all  (transport everywhere)
+LPK25   LOOP mode: live lead voice, velocity-sensitive, records into REC/OVERDUB;
         V cycles its timbre (piano/saw/square/ep/organ) or --lead-voice at launch
+        CHORDS/BASS editor: keys fill the editor at the cursor (chord root you
+        play = that degree's chord), in the instrument's timbre — or record into
+        a REC/OVERDUB take instead
 ```
 
 The whole method in one sentence: **set the tempo, print or play the hook,

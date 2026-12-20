@@ -922,5 +922,116 @@ results.append(check("an overdubbed pad hit stacks on the loop",
                      f"{kick_rms:.4f} -> {energy(tr.buf[:tr.length]):.4f}"))
 
 print()
+print("17. MIDI instruments — controllers fill the editors and record into takes")
+
+# chord_degree_for_note: a scale degree maps to its own chord, a chromatic note
+# to the nearest degree, and the whole mapping follows the key root
+results.append(check("a diatonic note maps to its degree",
+                     L.chord_degree_for_note(5, 0) == 3      # F in C -> F (deg 3)
+                     and L.chord_degree_for_note(9, 0) == 5))  # A in C -> Am (deg 5)
+results.append(check("the mapping follows the key root",
+                     L.chord_degree_for_note(2, 2) == 0))    # D in D -> D (deg 0)
+results.append(check("a chromatic note falls to the nearest degree",
+                     L.chord_degree_for_note(1, 0) == 0))    # C# -> C (tie, lower)
+
+# CHORDS editor: an LPK25 key writes the diatonic chord at the cursor and rings it
+eng = mk()
+eng.mode = "CHORDS"
+eng.midi_key_on(60, 100)                        # C in C major -> C major
+out = run(eng, 20)
+results.append(check("LPK25 fills the CHORDS editor",
+                     eng.chords.steps[0] == (60, "maj", False)))
+results.append(check("the filled chord is audible", energy(out) > 0.005,
+                     f"rms {energy(out):.4f}"))
+eng.midi_key_on(64, 100)                        # E -> E minor, one step along
+results.append(check("the cursor advances after each key",
+                     eng.chords.steps[1] == (64, "min", False)))
+
+# BASS editor: an LPK25 key writes the pitch class at the cursor
+eng = mk()
+eng.mode = "BASS"
+eng.midi_key_on(62, 100)                        # D -> semitone 2 -> bass D
+run(eng, 20)
+results.append(check("LPK25 fills the BASS editor", eng.bass.steps[0] == 38))
+
+# DRUMS editor: an LPD8 pad toggles the voice at the cursor
+eng = mk()
+eng.mode = "DRUMS"
+eng.midi_pad_drum(0)                            # kick at step 0
+out = run(eng, 20)
+results.append(check("LPD8 fills the DRUMS editor", eng.drums.steps[0] == 1))
+results.append(check("the filled drum is audible", energy(out) > 0.005,
+                     f"rms {energy(out):.4f}"))
+eng.cursor = 0                                  # back onto the same step
+eng.midi_pad_drum(0)                            # toggle the kick off again
+results.append(check("a second pad hit on the step toggles the voice off",
+                     eng.drums.steps[0] == 0))
+
+# LOOP mode is untouched: a key is still the lead voice, a pad the one-shot fill
+eng = mk()
+eng.midi_key_on(60, 100)
+results.append(check("in LOOP mode a key is still the lead voice",
+                     bool(eng.lead_pending) and eng.lead_pending[-1] == ("on", 60, 100)))
+eng = mk()
+eng.midi_pad_drum(0)
+results.append(check("in LOOP mode a pad is still the one-shot fill",
+                     len(eng.previews) == 1))
+
+# armed: the same notes record into the take instead of filling the pattern, so a
+# note is never captured twice
+eng = mk()
+eng.toggle_space()                              # REC
+eng.mode = "CHORDS"
+eng.midi_key_on(60, 100)
+run(eng, 40)
+eng.toggle_space()                              # -> PLAY
+tr = eng.tracks[0]
+results.append(check("armed: a chord records into the take",
+                     energy(tr.buf[:tr.length, 0]) > 0.005,
+                     f"buf rms {energy(tr.buf[:tr.length, 0]):.4f}"))
+results.append(check("armed: the chord does not fill the pattern",
+                     all(s is None for s in eng.chords.steps)))
+
+eng = mk()
+eng.toggle_space()                              # REC
+eng.mode = "DRUMS"
+eng.midi_pad_drum(0)
+run(eng, 20)
+eng.toggle_space()                              # -> PLAY
+tr = eng.tracks[0]
+results.append(check("armed: a drum hit records into the take",
+                     energy(tr.buf[:tr.length, 0]) > 0.005,
+                     f"buf rms {energy(tr.buf[:tr.length, 0]):.4f}"))
+# an empty drum step is 0 once written or cleared, None before either — both mean
+# "no hit", which is what the renderer tests for
+results.append(check("armed: the drum does not fill the pattern",
+                     all(not s for s in eng.drums.steps)))
+
+# a held chord voice ends on key-up (armed, so the pattern is empty and the tail
+# is the voice alone)
+eng = mk()
+eng.toggle_space()                              # REC
+eng.mode = "CHORDS"
+eng.midi_key_on(60, 100)
+run(eng, 10)
+eng.midi_key_off(60)
+out = run(eng, 30)
+results.append(check("key-up ends the held chord voice",
+                     energy(out[-256:]) < 1e-6,
+                     f"tail rms {energy(out[-256:]):.6f}"))
+
+# all-sounds-off ends a held instrument voice too, not just the lead
+eng = mk()
+eng.toggle_space()                              # REC
+eng.mode = "CHORDS"
+eng.midi_key_on(60, 100)
+run(eng, 10)
+eng.lead_panic_on()
+out = run(eng, 30)
+results.append(check("all-sounds-off ends the held chord voice",
+                     energy(out[-256:]) < 1e-6,
+                     f"tail rms {energy(out[-256:]):.6f}"))
+
+print()
 print(f"{sum(results)}/{len(results)} checks passed")
 raise SystemExit(0 if all(results) else 1)
